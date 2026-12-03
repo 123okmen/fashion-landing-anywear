@@ -1771,3 +1771,55 @@ a {
     animation: none !important;
   }
 }
+
+/* ==================== STUDIO LIGHT / DARK DROP THEME TOGGLE (DAISYUI STYLE) ==================== */
+html[data-fashion-theme="studio"] {
+  --ink: #f6f4ef;
+  --ink-2: #eae6dd;
+  --ink-card: #e7e3da;
+  --white: #0c0c0f;
+  --bone: #111114;
+  --mute: #52525b;
+  --line: rgba(12, 12, 15, 0.12);
+}
+html[data-fashion-theme="studio"] .site-header {
+  background: rgba(246, 244, 239, 0.86);
+  border-bottom-color: rgba(12, 12, 15, 0.1);
+}
+html[data-fashion-theme="studio"] .brand-mark .goth { color: #3f3f46; }
+html[data-fashion-theme="studio"] .main-nav a { color: rgba(12, 12, 15, 0.78); }
+html[data-fashion-theme="studio"] .icon-btn {
+  border-color: rgba(12, 12, 15, 0.18);
+  background: rgba(12, 12, 15, 0.05);
+}
+html[data-fashion-theme="studio"] .bag-pill { background: #0c0c0f; color: #fff; border-color: #0c0c0f; }
+html[data-fashion-theme="studio"] .bag-count { background: #fff; color: #0c0c0f; }
+html[data-fashion-theme="studio"] .filter-dock {
+  background: #ffffff;
+  border-color: rgba(12, 12, 15, 0.12);
+}
+html[data-fashion-theme="studio"] .filter-chip {
+  color: #27272a;
+  border-color: rgba(12, 12, 15, 0.18);
+}
+html[data-fashion-theme="studio"] .filter-chip.active {
+  background: #0c0c0f;
+  color: #ffffff;
+  border-color: #0c0c0f;
+}
+html[data-fashion-theme="studio"] .filter-search {
+  background: #f4f4f5;
+  color: #0c0c0f;
+  border-color: rgba(12, 12, 15, 0.18);
+}
+html[data-fashion-theme="studio"] .card-tag { background: rgba(255, 255, 255, 0.88); color: #0c0c0f; }
+html[data-fashion-theme="studio"] .card-price { color: #0c0c0f; }
+html[data-fashion-theme="studio"] .site-footer { background: #ebe7de; }
+html[data-fashion-theme="studio"] #hero,
+html[data-fashion-theme="studio"] #looks,
+html[data-fashion-theme="studio"] #mani {
+  color: #ffffff;
+}
+html[data-fashion-theme="studio"] #heroTitle,
+html[data-fashion-theme="studio"] #looks .section-title,
+html[data-fashion-theme="studio"] #mani .mani-quote { color: #ffffff; }
