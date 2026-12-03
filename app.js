@@ -675,6 +675,28 @@
     });
   }
 
+  /* ==================== 10. STUDIO / DARK DROP THEME TOGGLE ==================== */
+  function initThemeToggle() {
+    const btn = byId("themeToggleBtn");
+    const apply = (mode) => {
+      const m = mode === "studio" ? "studio" : "dark";
+      document.documentElement.setAttribute("data-fashion-theme", m);
+      try { localStorage.setItem("darcsport_theme", m); } catch {}
+      if (btn) btn.textContent = m === "studio" ? "☀" : "◐";
+    };
+    let saved = "dark";
+    try { saved = localStorage.getItem("darcsport_theme") || "dark"; } catch {}
+    apply(saved);
+    if (btn) {
+      btn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-fashion-theme");
+        const next = cur === "studio" ? "dark" : "studio";
+        apply(next);
+        showToast(next === "studio" ? "☀️ Đã chuyển sang chế độ Studio Sáng" : "🌙 Đã chuyển sang chế độ Dark Drop");
+      };
+    }
+  }
+
   /* ==================== BOOT ==================== */
   initHero();
   initStories();
@@ -685,4 +707,5 @@
   initFocusModal();
   initCart();
   initMobileNav();
+  initThemeToggle();
 })();
