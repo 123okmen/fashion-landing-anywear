@@ -1154,6 +1154,10 @@ a {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.card-top {
+  position: relative;
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -1217,8 +1221,8 @@ a {
 }
 
 @media (hover: hover) {
-  .card-media:hover .card-qa,
-  .card-media:focus-within .card-qa {
+  .card-top:hover .card-qa,
+  .card-top:focus-within .card-qa {
     opacity: 1;
     transform: translateY(0);
   }

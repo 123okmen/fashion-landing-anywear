@@ -298,10 +298,12 @@
       .map(
         (p) => `
       <article class="product-card" data-pid="${esc(p.id)}">
-        <div class="card-media" data-open-id="${esc(p.id)}">
-          <span class="card-tag mono">${esc(p.tag)}</span>
-          <img class="img-a" src="${esc(p.img)}" alt="${esc(p.fullName)}" loading="lazy" />
-          ${p.imgAlt && p.imgAlt !== p.img ? `<img class="img-b" src="${esc(p.imgAlt)}" alt="${esc(p.name)} flatlay" loading="lazy" />` : ""}
+        <div class="card-top">
+          <div class="card-media" data-open-id="${esc(p.id)}">
+            <span class="card-tag mono">${esc(p.tag)}</span>
+            <img class="img-a" src="${esc(p.img)}" alt="${esc(p.fullName)}" loading="lazy" />
+            ${p.imgAlt && p.imgAlt !== p.img ? `<img class="img-b" src="${esc(p.imgAlt)}" alt="${esc(p.name)} flatlay" loading="lazy" />` : ""}
+          </div>
           <div class="card-qa">
             <span class="qa-label mono">QUICK ADD SIZE</span>
             <div class="qa-pills">
