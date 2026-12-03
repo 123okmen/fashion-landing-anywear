@@ -1,943 +1,364 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LALIN × STRESSMAMA × MINDE | Anywear (Decart AI) Live Camera Virtual Try-On</title>
-  <meta name="description" content="Landing page thời trang Lalin.vn × Stressmama.vn × Minde.vn tích hợp mặc định Anywear (thuộc Decart AI) — giải pháp thử đồ ảo trực tiếp qua camera với 1 dòng code trước </body>, tự động nhận diện sản phẩm và gắn nút Try-On." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23c8ff2e'/%3E%3C/svg%3E" />
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <!-- Structured Data for Store Collection Catalog (allows Anywear Decart AI to auto-detect all product cards) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Lalin × Stressmama × Minde — Anywear (Decart AI) Fashion Store",
-    "url": "https://123okmen.github.io/fashion-landing-anywear/",
-    "description": "69 thiết kế Áo Tơ Tằm, Cổ Yếm & Gấm tích hợp công cụ thử đồ ảo mặc định Anywear (thuộc Decart AI) trực tiếp qua camera."
-  }
-  </script>
+  <title>DARCSPORT IN VIETNAM — Full Collection · Authentic from USA · Freeship toàn quốc</title>
+  <meta name="description" content="Trọn bộ sưu tập Darc Sport chính hãng nhập Mỹ tại Việt Nam: 30 Graphic Tees trên The Rail, She Looks Runway mua nguyên bộ, Footwear & Headwear, Shop the Pack. Freeship toàn quốc." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%23e7e5e0' font-family='serif'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600;700&family=Pirata+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
-  <!-- Film Grain Texture Overlay (Stressmama Raw Visual Aesthetic) -->
-  <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Custom Magnetic Cursor -->
-  <div id="customCursor" class="custom-cursor">DRAG</div>
-
-  <!-- Top Scroll Progress Bar -->
-  <div id="scrollProgressBar" class="scroll-progress-bar"></div>
-
-  <!-- Sticky Header -->
-  <header class="site-header">
-    <div class="brand-cluster">
-      <a href="#" class="brand-logo">
-        <span class="brand-dot"></span>
-        ATELIER V.26
+  <!-- ==================== FIXED HEADER (DESKTOP + MOBILE DRAWER TRIGGER) ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Mở menu điều hướng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a href="#hero" class="brand-mark">
+        <span class="wide">DARCSPORT</span>
+        <span class="goth">in Vietnam</span>
       </a>
-      <div class="brand-dna-pills">
-        <span class="dna-pill" title="Thư viện BST từ Lalin.vn">BST: LALIN.VN</span>
-        <span class="dna-pill highlight" title="Ngôn ngữ thị giác từ Stressmama.vn">VISUAL: STRESSMAMA.VN</span>
-        <span class="dna-pill" title="Hệ sinh thái Sản phẩm Thuê & Mua từ Minde.vn">PRODUCT: MINDE.VN</span>
-      </div>
     </div>
 
-    <nav class="main-nav">
-      <a href="#lookbook-section">Thư Viện BST (Lalin)</a>
-      <a href="#anywear-extension-hub">Anywear (Decart AI)</a>
-      <a href="#visual-manifesto">Visual (Stressmama)</a>
-      <a href="#product-showroom">Showroom (69 Mẫu)</a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="#rail">The Rail (30)</a>
+      <a href="#looks">She Looks</a>
+      <a href="#orbit">Shoes &amp; Hats</a>
+      <a href="#she">Shop The Pack</a>
     </nav>
 
-    <div class="header-actions">
-      <button class="anywear-status-btn" id="openGlobalAnywearBtn" title="Mở AI Fitting Room của Anywear (Decart AI) — Thử đồ trực tiếp qua Camera">
-        <span class="aw-lime-dot"></span>
-        Anywear<i class="aw-dot-sep"></i>Try-On
-      </button>
-      <button class="bag-btn" id="bagDrawerBtn">
-        <span>Tủ Thử &amp; Giỏ</span>
-        <strong id="bagCountBadge">(0)</strong>
+    <div class="header-right">
+      <button type="button" id="bagBtn" class="icon-btn bag-pill" aria-label="Mở giỏ hàng">
+        <span>BAG</span>
+        <span id="bagN" class="bag-count">0</span>
       </button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-    <div class="hero-bg-accent"></div>
-
-    <div class="hero-left">
-      <div class="editorial-kicker">
-        <span class="aw-lime-dot"></span>
-        ANYWEAR (DECART AI) DEFAULT EMBED • LIVE VIDEO CAMERA TRY-ON
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobileNavBg" class="mobile-nav-backdrop"></div>
+  <aside id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Menu di động">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="brand-mark">
+        <span class="wide">DARCSPORT</span>
+        <span class="goth">VN</span>
       </div>
-
-      <h1 class="hero-title">
-        Di Sản <span class="italic-silk">Tơ Lụa</span> Giao Thoa
-        <span class="bold-street">THE BIG KIDS VISUAL</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        Kết hợp <strong>69 thiết kế Áo Tơ Tằm, Cổ Yếm &amp; Gấm từ Lalin.vn</strong>, ngôn ngữ <strong>Thị Giác Đỏ Gai Góc từ Stressmama.vn</strong> và mô hình <strong>Thuê/Mua Minde.vn</strong>. Tích hợp mặc định giải pháp thử đồ ảo trực tiếp qua camera <strong>Anywear (thuộc Decart AI)</strong> — tự động quét ảnh sản phẩm và gắn nút <strong>Try-On</strong> để khách mặc thử ngay trên live video mà không cần tải ảnh hay tạo tài khoản.
-      </p>
-
-      <div class="hero-cta-row">
-        <button type="button" class="btn-primary-red" id="heroQuickStartAnywear">
-          <span>✦</span> Mở Camera Thử Đồ Anywear (Decart AI)
-        </button>
-        <a href="#anywear-extension-hub" class="btn-secondary-outline">
-          Xem Cơ Chế Nhúng 1 Dòng Code &amp; Chính Sách
-        </a>
-      </div>
-
-      <div class="ref-matrix">
-        <div class="ref-box">
-          <span class="ref-tag">01 / COLLECTION REF</span>
-          <h4>LALIN.VN ARCHIVE (69 MẪU)</h4>
-          <p>Áo tơ tằm cổ yếm Hạ Lam, áo gấm Tiên Khuê, yếm lụa Liên Tố, áo choàng ren &amp; cài áo thủ công.</p>
-        </div>
-        <div class="ref-box">
-          <span class="ref-tag">02 / VISUAL DIRECTION</span>
-          <h4>STRESSMAMA.VN</h4>
-          <p>Tinh thần "The Big Kids", tương phản Đỏ/Đen kiểu biệt thự nghệ thuật Thảo Điền &amp; chuyển động kéo trượt.</p>
-        </div>
-        <div class="ref-box">
-          <span class="ref-tag">03 / ANYWEAR (DECART AI)</span>
-          <h4>DEFAULT CAMERA TRY-ON</h4>
-          <p>Nhúng 1 dòng <code>&lt;script&gt;</code> (~17 KB) trước <code>&lt;/body&gt;</code>, tự động nhận diện sản phẩm &amp; gắn nút Try-On live video.</p>
-        </div>
-      </div>
+      <button type="button" id="mobileNavClose" class="icon-btn" aria-label="Đóng menu">✕</button>
     </div>
-
-    <!-- HERO RIGHT: Interactive Split-Wipe Anywear Stage -->
-    <div class="hero-stage-card" id="heroInteractiveStage" data-cursor="SCRUB AR" data-decart-mobile-camera="user">
-      <div class="hero-hud-top">
-        <div class="hud-badge">
-          <span class="aw-lime-dot"></span>
-          <span>ANYWEAR (DECART AI) • AUTO PRODUCT TRY-ON</span>
-        </div>
-        <div class="hud-badge" id="heroAngleReadout">LIVE VIDEO TRY-ON</div>
-      </div>
-
-      <div class="hud-scanline"></div>
-
-      <div class="hero-stage-images" id="heroStageImages">
-        <img
-          src="https://cdn.hstatic.net/products/200000066564/ao_to_tam_co_yem_ha_lam_-_10___1__5b6bb708072c4121a149e3d168fedf21_1024x1024.jpg"
-          alt="Áo Tơ Tằm Cổ Yếm Hạ Lam"
-          class="hero-layer-base"
-          data-product-image="true"
-          data-product-name="Áo Tơ Tằm Cổ Yếm Hạ Lam"
-        />
-        <img
-          src="https://cdn.hstatic.net/products/200000066564/untitled_catalog9734_340e0bfdf3ef4041b81a84698ef59606_1024x1024.jpg"
-          alt="Áo Tơ Tằm Cổ Yếm Hạ Lam — Góc Anywear"
-          class="hero-layer-after"
-          id="heroAfterImage"
-        />
-        <div class="hero-split-slider" id="heroSplitBar">
-          <div class="hero-split-handle">⇄</div>
-        </div>
-      </div>
-
-      <div class="hero-hud-bottom">
-        <div class="hero-hud-info">
-          <h5 id="heroProductName">Áo Tơ Tằm Cổ Yếm Hạ Lam · 1.490.000₫</h5>
-          <p>Kéo ngang để so sánh hoặc bấm <strong>Try-On</strong> để mở Camera thử đồ trực tiếp (Anywear Decart AI)</p>
-        </div>
-        <button class="aw-tryon-pill-btn" id="heroLaunchTryOnBtn" type="button">
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 0c.5 4.2 3.8 7.5 8 8-4.2.5-7.5 3.8-8 8-.5-4.2-3.8-7.5-8-8 4.2-.5 7.5-3.8 8-8z"/></svg>
-          Try-On Live
-        </button>
-      </div>
+    <div class="mono" style="color:var(--mute);">AUTHENTIC FROM USA · FREESHIP TOÀN QUỐC</div>
+    <div class="mobile-nav-links">
+      <a href="#hero" class="m-nav-link"><span>🔥 Drop Nổi Bật</span><span>→</span></a>
+      <a href="#rail" class="m-nav-link"><span>👕 The Rail (30 Graphic Tees)</span><span>→</span></a>
+      <a href="#looks" class="m-nav-link"><span>✨ She Looks Runway (6 Fits)</span><span>→</span></a>
+      <a href="#orbit" class="m-nav-link"><span>👟 Shoes &amp; Hats Shelf</span><span>→</span></a>
+      <a href="#she" class="m-nav-link"><span>🐺 Shop The Pack (Full Catalog)</span><span>→</span></a>
     </div>
-  </section>
-
-  <!-- KINETIC MARQUEE (Stressmama Street Energy + Anywear Decart AI) -->
-  <div class="kinetic-marquee">
-    <div class="marquee-track">
-      <span>✦ ANYWEAR (DECART AI): 1-LINE ASYNC SCRIPT (~17 KB) BEFORE &lt;/BODY&gt;</span>
-      <span>✦ TỰ ĐỘNG QUÉT ẢNH SẢN PHẨM &amp; GẮN NÚT TRY-ON MẶC ĐỊNH</span>
-      <span>✦ KHÔNG CẦN TẢI ẢNH LÊN HAY TẠO TÀI KHOẢN • GHÉP ĐỒ LIVE VIDEO QUA CAMERA</span>
-      <span>✦ GÓI DÙNG THỬ MIỄN PHÍ (FREE TRIAL / BETA) TẶNG SẴN CREDIT KIỂM THỬ</span>
-      <span>✦ LALIN.VN ARCHIVE × STRESSMAMA "THE BIG KIDS" × MINDE RENTAL</span>
-      <span>✦ ANYWEAR (DECART AI): 1-LINE ASYNC SCRIPT (~17 KB) BEFORE &lt;/BODY&gt;</span>
-      <span>✦ TỰ ĐỘNG QUÉT ẢNH SẢN PHẨM &amp; GẮN NÚT TRY-ON MẶC ĐỊNH</span>
+    <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);">
+      Tỷ giá tham khảo: <strong style="color:#fff;">1 USD ≈ 26.300₫</strong> · Nhận Order &amp; Sẵn hàng tại Việt Nam.
     </div>
-  </div>
+  </aside>
 
-  <!-- FREE VIRTUAL TRY-ON HUB: 100% CLIENT-SIDE AR + OPEN-SOURCE PHOTO AI (0₫ SERVER) -->
-  <section class="anywear-hub-section" id="anywear-extension-hub">
-    <div class="anywear-hub-container">
-      <div class="anywear-hub-left">
-        <div class="aw-brand-pill">
-          <span class="aw-lime-dot"></span>
-          <span>FreeVTON <b>(MediaPipe AR + Open-Source AI)</b> · Miễn Phí 100% Không Phí API</span>
+  <main>
+    <!-- ==================== 1. HERO DROP SLIDER ==================== -->
+    <section id="hero" aria-label="Bộ sưu tập nổi bật">
+      <div class="hero-bg-wrap">
+        <img id="heroBgImg" class="hero-bg-img active" src="" alt="Darc Sport Drop Collection" />
+      </div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-kicker mono">
+            <span class="dot"></span>
+            <span id="heroKicker">IN STOCK &amp; PRE-ORDER · DROP 01</span>
+          </div>
+          <h1 id="heroTitle" class="wide">Man vs. Machine</h1>
+          <p id="heroDesc">Chrome thorns, cyber skulls and raw-hem heavyweight cuts. Bộ sưu tập mới nhất đã cập bến Việt Nam.</p>
         </div>
-        <h2 class="section-heading" style="margin-top: 12px; margin-bottom: 14px;">
-          Thử Đồ Ảo <em>Camera AR &amp; Ảnh Tĩnh AI</em> (0₫ Server)
+
+        <div class="hero-side">
+          <a href="#she" class="cta-pill" id="heroCta">SHOP NOW <span>→</span></a>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Chuyển Drop"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TRUST BAR + CHROME STORY RINGS ==================== -->
+    <section id="cats" aria-label="Danh mục nhanh">
+      <div class="container">
+        <div class="trust-strip mono">
+          <span class="trust-item">Authentic from USA</span>
+          <span class="trust-item">In Stock &amp; Pre-order</span>
+          <span class="trust-item">Freeship toàn quốc</span>
+          <span class="trust-item">Worldwide Shipping</span>
+        </div>
+        <div class="story-row" id="storyRow"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. THE RAIL — 30 GRAPHIC TEES ON CHROME RACK ==================== -->
+    <section id="rail" aria-label="The Rail 30 Graphic Tees">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="mono" style="color:var(--mute-dark);">30 HEAVYWEIGHT GRAPHIC TEES · CLICK TO INSPECT</div>
+            <h2 class="section-title wide">THE <span class="goth">Rail</span></h2>
+          </div>
+          <div class="rail-controls">
+            <button type="button" id="railPrev" class="ctrl-circle" aria-label="Cuộn trái">←</button>
+            <button type="button" id="railNext" class="ctrl-circle" aria-label="Cuộn phải">→</button>
+          </div>
+        </div>
+
+        <div class="chrome-bar-track">
+          <div class="chrome-rod" aria-hidden="true"></div>
+          <div class="rail-scroller" id="railScroller"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SHE LOOKS RUNWAY (BUY FULL LOOK) ==================== -->
+    <section id="looks" aria-label="She Looks Runway">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="mono" style="color:var(--mute);">SHOPPABLE RUNWAY · 6 CURATED OUTFITS</div>
+            <h2 class="section-title wide">TRY <span class="goth">the Look.</span></h2>
+          </div>
+          <div class="mono" id="lookCounter" style="color:var(--bone);">01 / 06</div>
+        </div>
+
+        <div class="looks-layout">
+          <div class="runway-stage" id="runwayStage">
+            <div class="runway-figure" id="runwayFigure">
+              <img id="runwayImg" src="" alt="She Look Model" />
+              <div id="runwayPins"></div>
+            </div>
+            <div class="runway-nav-arrows">
+              <button type="button" id="lookPrev" class="ctrl-circle dark" aria-label="Look trước">←</button>
+              <button type="button" id="lookNext" class="ctrl-circle dark" aria-label="Look tiếp theo">→</button>
+            </div>
+          </div>
+
+          <div class="looks-panel">
+            <div>
+              <div class="mono" style="color:var(--mute);margin-bottom:10px;">CHỌN BỘ PHỐI ĐỒ</div>
+              <div class="look-tabs" id="lookTabs"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <span class="mono" id="lookPieceCount" style="color:var(--bone);">2 PIECES</span>
+                <span class="mono" style="color:var(--mute);">Đổi size thoải mái trong giỏ</span>
+              </div>
+              <div class="look-items" id="lookItems"></div>
+            </div>
+
+            <button type="button" id="lookBundleBtn" class="bundle-cta">
+              <span id="lookBundleLabel">Add full look to bag</span>
+              <span id="lookBundleTotal" class="mono" style="color:var(--ink);">0₫</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOOTWEAR & HEADWEAR ORBIT SHELF ==================== -->
+    <section id="orbit" aria-label="Footwear and Headwear">
+      <div class="orbit-watermark wide" aria-hidden="true">WOLVES FOREVER</div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="section-head">
+          <div>
+            <div class="mono" style="color:var(--mute-dark);">LIMITED SNEAKERS, BOOTS &amp; CAPS</div>
+            <h2 class="section-title wide">SHOES <span class="goth">&amp; Hats</span></h2>
+          </div>
+          <div class="rail-controls">
+            <button type="button" id="orbitPrev" class="ctrl-circle" aria-label="Cuộn trái">←</button>
+            <button type="button" id="orbitNext" class="ctrl-circle" aria-label="Cuộn phải">→</button>
+          </div>
+        </div>
+        <div class="orbit-scroller" id="orbitScroller"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MANIFESTO ==================== -->
+    <section id="mani" aria-label="Tuyên ngôn thương hiệu">
+      <div class="mani-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="mono" style="color:var(--mute);">THE PACK MANIFESTO · MMXV</div>
+        <h2 class="mani-quote wide">
+          NEVER EVER <span class="goth chrome-text">Give Up.</span><br />
+          WOLVES FOREVER.
         </h2>
-        <p class="aw-hub-desc">
-          Tích hợp mặc định hai chế độ thử đồ ảo ngay trong cùng 1 Popup Modal thân thiện Mobile &amp; Desktop — xử lý trực tiếp trên trình duyệt khách hàng và kết nối Space mã nguồn mở miễn phí, không giới hạn lượt bấm:
-        </p>
+      </div>
+    </section>
 
-        <div class="aw-section-subhead">1. Tab 1 — Camera AR Thời Gian Thực &amp; Quay Video 5s (Client-Side)</div>
-        <div class="aw-steps-row">
-          <div class="aw-step-card">
-            <span class="aw-step-num">01</span>
-            <div>
-              <h4>@mediapipe/tasks-vision (0₫ Server)</h4>
-              <p>Chạy <code>PoseLandmarker</code> trực tiếp tại trình duyệt, bắt chính xác tọa độ khớp vai (<code>11, 12</code>) và hông (<code>23, 24</code>) cùng bộ lọc mượt EMA.</p>
-            </div>
+    <!-- ==================== 7. SHOP THE PACK — ZERO-BUG FILTERABLE GRID ==================== -->
+    <section id="she" aria-label="Shop the Pack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="mono" style="color:var(--mute);">FULL COLLECTION · CLICK CARD FOR DETAIL OR QUICK-ADD SIZE</div>
+            <h2 class="section-title wide">SHOP <span class="goth">the Pack</span></h2>
           </div>
-          <div class="aw-step-card">
-            <span class="aw-step-num">02</span>
-            <div>
-              <h4>Xoay Khớp Vai &amp; Tinh Chỉnh Phom</h4>
-              <p>Tự động tách nền trang phục &amp; xoay theo góc nghiêng vai, kèm thanh trượt Phóng to/Thu nhỏ &amp; Dịch lên/xuống ngay trên màn hình.</p>
-            </div>
-          </div>
-          <div class="aw-step-card">
-            <span class="aw-step-num">03</span>
-            <div>
-              <h4>Chụp Ảnh PNG &amp; Quay Video (5s)</h4>
-              <p>Hỗ trợ xuất thẳng ảnh thử đồ <code>.png</code> và quay video 5 giây mượt mà bằng <code>MediaRecorder</code> API để khách tải về máy.</p>
-            </div>
-          </div>
+          <div class="mono" id="gridCount" style="color:var(--bone);">31 ITEMS</div>
         </div>
 
-        <div class="aw-opensource-vton-box" id="opensource-vton-hub">
-          <div class="aw-policy-header">
-            <span class="aw-oss-badge">2. TAB 2 — THỬ ĐỒ QUA ẢNH TĨNH (@gradio/client + FALLBACK 100%)</span>
-            <span class="aw-oss-pill">IDM-VTON · CatVTON · Pose Canvas Fallback</span>
+        <div class="filter-dock">
+          <div class="filter-chips" id="gFilter" role="tablist" aria-label="Lọc bộ sưu tập">
+            <button type="button" class="filter-chip active" data-filter="All">All</button>
+            <button type="button" class="filter-chip" data-filter="She">She (12)</button>
+            <button type="button" class="filter-chip" data-filter="Men">Men Tees (12)</button>
+            <button type="button" class="filter-chip" data-filter="Footwear">Footwear (4)</button>
+            <button type="button" class="filter-chip" data-filter="Headwear">Headwear (3)</button>
           </div>
-          <p class="aw-oss-desc">
-            Khách tải lên 1 tấm ảnh toàn thân/nửa người (hoặc chọn mẫu thử sẵn): Widget kết nối miễn phí qua <code>@gradio/client</code> tới <strong>Hugging Face Spaces</strong> (<code>yisol/IDM-VTON</code> / <code>zhengchong/CatVTON</code>). Nếu Space công cộng bận hoặc ngủ đông (HTTP 503), hệ thống tự động Fallback sau 3 giây sang <strong>PoseLandmarker (IMAGE) + Smart Canvas Fit</strong> kèm thanh kéo <strong>Trước / Sau</strong> nên luôn hoạt động 100%.
+          <input type="search" id="gridSearch" class="filter-search" placeholder="Tìm tên áo, giày, màu..." aria-label="Tìm kiếm sản phẩm" />
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. INFINITE MARQUEE ==================== -->
+    <section class="mq" aria-hidden="true">
+      <div class="mq-track">
+        <div class="mq-item">
+          <span class="wide">DARCSPORT IN VIETNAM</span>
+          <span class="goth">Freeship toàn quốc</span>
+          <span class="wide">THE PACK</span>
+          <span class="goth">Never Give Up</span>
+          <span class="wide">AUTHENTIC FROM USA</span>
+          <span class="goth">Wolves Forever</span>
+        </div>
+        <div class="mq-item">
+          <span class="wide">DARCSPORT IN VIETNAM</span>
+          <span class="goth">Freeship toàn quốc</span>
+          <span class="wide">THE PACK</span>
+          <span class="goth">Never Give Up</span>
+          <span class="wide">AUTHENTIC FROM USA</span>
+          <span class="goth">Wolves Forever</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark" style="margin-bottom:14px;">
+            <span class="wide">DARCSPORT</span>
+            <span class="goth">in Vietnam</span>
+          </div>
+          <p style="color:var(--mute);font-size:14px;max-width:380px;margin:0 0 18px;">
+            Chuyên săn Drop Darc Sport chính hãng từ Mỹ — có sẵn &amp; nhận Pre-order full size, Freeship toàn quốc.
           </p>
-          <div class="aw-oss-cta-row">
-            <button type="button" class="btn-aw-oss-launch" id="hubOpenPhotoVtonBtn">
-              📸 Mở Tab 2: Ghép Ảnh Tĩnh &amp; So Sánh Trước/Sau
-            </button>
-            <span class="aw-oss-endpoint-tag">Widget: <code>&lt;script type="module" src="./vton-widget.js"&gt;</code></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Embeddable 1-Line Widget + Universal Try-On Trigger Card -->
-      <div class="anywear-hub-dropcard" id="hubDropZone">
-        <div class="aw-drop-header">
-          <span class="aw-wordmark">FreeVTON<i class="aw-dot-sep"></i>MediaPipe + Hugging Face</span>
-          <span class="aw-ext-badge" id="awExtStatusBadge">✦ FreeVTON (MediaPipe AR + HF AI): Sẵn sàng</span>
-        </div>
-
-        <!-- 1-Line Script Embed Box -->
-        <div class="aw-script-embed-box">
-          <div class="aw-script-top">
-            <span>MÃ NHÚNG WIDGET MIỄN PHÍ TRƯỚC <code>&lt;/body&gt;</code>:</span>
-            <button type="button" class="aw-copy-code-btn" id="copyAnywearScriptBtn">Sao chép code</button>
-          </div>
-          <pre class="aw-script-pre"><code id="anywearScriptCode">&lt;script type="module" src="./vton-widget.js"&gt;&lt;/script&gt;</code></pre>
-          <div class="aw-script-telemetry">
-            <span id="awDetectedCountBadge">🟢 69 Thiết Kế Lalin + 10 Mẫu Streetwear &amp; PNG Tách Nền</span>
-            <span>0₫ / Lượt · No Rate-Limit</span>
-          </div>
-        </div>
-
-        <div class="aw-drop-body" id="hubDropArea">
-          <div class="aw-drop-icon">
-            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-              <circle cx="12" cy="13" r="4"/>
-            </svg>
-          </div>
-          <h3>Chọn chế độ: <kbd>🎥 Camera AR</kbd> hoặc <kbd>🖼️ Ảnh Tĩnh AI</kbd></h3>
-          <p>Trải nghiệm thử đồ trực tiếp trên Webcam (khớp vai <code>11,12</code> &amp; hông <code>23,24</code>) hoặc kéo thanh so sánh Trước/Sau trên Ảnh Tĩnh</p>
-
-          <div class="aw-upload-btns">
-            <button type="button" class="btn-aw-lime" id="hubOpenCameraNowBtn">
-              🎥 Camera AR + Video 5s
-            </button>
-            <button type="button" class="btn-aw-photo-vton" id="hubOpenStaticPhotoBtn">
-              📸 Thử Ảnh Tĩnh (Before/After)
-            </button>
-            <button type="button" class="btn-aw-ghost" id="hubUploadBtn">
-              📷 Tải ảnh quần áo
-            </button>
-            <input type="file" id="hubFileInput" accept="image/*" hidden />
-          </div>
-        </div>
-
-        <!-- Paste Image or Product Link Form -->
-        <form class="aw-link-form" id="hubLinkForm">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-          <input
-            type="url"
-            id="hubLinkInput"
-            placeholder="Dán link ảnh hoặc link sản phẩm (Lalin.vn, ShopAnywear.com, Pinterest...)"
-            aria-label="Dán link ảnh hoặc link sản phẩm"
-          />
-          <button type="submit" class="btn-aw-use-link">Thử Link Này</button>
-        </form>
-
-        <div class="aw-hub-foot">
-          <span>⚡ Powered by <strong>Anywear (Decart AI)</strong> <code>anywear.js</code> + <strong>uiharu-kazari/anywear</strong> Stylist API.</span>
-          <a href="https://shopanywear.com/store/" target="_blank" rel="noopener" id="hubOfficialLink">Xem kho ShopAnywear.com/store ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 1: THƯ VIỆN BỘ SƯU TẬP (REF: LALIN.VN) - DRAG TO GLIDE PARALLAX -->
-  <section class="section-shell" id="lookbook-section">
-    <div class="section-header-bar">
-      <div>
-        <span class="section-eyebrow">01 / THƯ VIỆN BỘ SƯU TẬP — LALIN.VN/COLLECTIONS/AO-1</span>
-        <h2 class="section-heading">
-          Thư Viện Áo <em>Lalin</em> — Tơ, Yếm &amp; Gấm
-        </h2>
-      </div>
-
-      <div class="section-controls">
-        <div class="lookbook-drag-hint">
-          <span>↔</span> Kéo ngang để lướt BST • Bấm nút <strong>✦ Try-On</strong> mặc định trên mỗi ảnh để mở Camera Anywear
-        </div>
-        <div id="lookbookFilters" class="section-controls"></div>
-      </div>
-    </div>
-
-    <!-- Horizontal Drag-to-Scroll Viewport with Velocity Skew & Parallax -->
-    <div class="lookbook-viewport" id="lookbookViewport" data-cursor="DRAG ↔">
-      <div class="lookbook-track" id="lookbookTrack"></div>
-    </div>
-
-    <div class="lookbook-progress-track">
-      <div class="lookbook-progress-fill" id="lookbookProgressFill"></div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: VISUAL MANIFESTO (REF: STRESSMAMA.VN) - INTERACTIVE MULTI-SCENE CURTAIN -->
-  <section class="visual-manifesto-section" id="visual-manifesto">
-    <div class="section-header-bar">
-      <div>
-        <span class="section-eyebrow">02 / NGÔN NGỮ THỊ GIÁC — REF: STRESSMAMA.VN</span>
-        <h2 class="section-heading">
-          "The Big Kids" trong <em>Biệt Thự Đỏ Thảo Điền</em>
-        </h2>
-      </div>
-      <p style="max-width: 440px; color: var(--text-muted); font-size: 14px;">
-        Lấy cảm hứng từ không gian trưng bày nghệ thuật đầy năng lượng của Stressmama: sự đối lập táo bạo giữa sắc đỏ rực, phom dáng phóng khoáng và chất liệu truyền thống Việt Nam.
-      </p>
-    </div>
-
-    <div class="manifesto-grid">
-      <!-- Interactive Curtain Scrub Stage -->
-      <div class="manifesto-interactive-stage" id="manifestoStage" data-cursor="SLIDE SCENE">
-        <img
-          src="https://cdn.hstatic.net/products/200000066564/ao_gam_tien_khue_-_1_774746a49dc74957a290b6a5695b3789_1024x1024.jpg"
-          alt="Visual Scene 1"
-          class="manifesto-slide"
-          id="manifestoImgBase"
-          data-product-image="true"
-          data-product-name="Áo gấm Tiên Khuê"
-          loading="lazy"
-        />
-        <img
-          src="https://cdn.hstatic.net/products/200000066564/ao_gam_tien_khue_-_4_7355ca0cd2904731987e645617173930_1024x1024.jpg"
-          alt="Visual Scene 2"
-          class="manifesto-slide"
-          id="manifestoImgOverlay"
-          style="clip-path: inset(0 35% 0 0);"
-          loading="lazy"
-        />
-
-        <div class="anywear-card-overlay">
-          <button type="button" class="anywear-live-pill" id="manifestoTryOnTrigger">
-            <span class="aw-lime-dot"></span> ✦ TRY-ON QUA CAMERA
-          </button>
-          <span class="chapter-tag" id="manifestoPercentTag">WIPE: 65%</span>
-        </div>
-
-        <div class="manifesto-caption-overlay">
-          <div>
-            <span class="ref-tag" id="manifestoSceneCode">SCENE 01 // RED VILLA ARCHIVE</span>
-            <h4 id="manifestoSceneTitle" style="font-family: var(--font-serif); font-size: 22px;">
-              Áo gấm Tiên Khuê — 2.800.000₫
-            </h4>
-          </div>
-          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--accent-gold);">
-            Di chuột ngang để chuyển cảnh ⇄
-          </span>
-        </div>
-      </div>
-
-      <!-- Right Column: Visual Direction Controls -->
-      <div class="manifesto-right-column">
-        <div class="red-villa-card">
-          <span class="ref-tag" style="color: #ff8a92;">STRESSMAMA × LALIN × MINDE</span>
-          <h3>Chuyển Ảnh Đa Lớp Theo Cú Lướt Tay</h3>
-          <p>
-            Mỗi thao tác cuộn trang hoặc kéo chuột đều kích hoạt biến thiên vận tốc (Velocity Skew), tách lớp ánh sáng và kết hợp trực tiếp với nút <strong>Try-On</strong> mặc định từ <strong>Anywear (Decart AI)</strong>.
-          </p>
-
-          <div class="scene-switcher-btns">
-            <button type="button" class="scene-btn active" data-scene="0">01. Red Villa</button>
-            <button type="button" class="scene-btn" data-scene="1">02. Street Heritage</button>
-            <button type="button" class="scene-btn" data-scene="2">03. Night Gala</button>
-          </div>
-        </div>
-
-        <div class="red-villa-card" style="background: rgba(255,255,255,0.03); border-color: var(--border-subtle);" id="anywear-guide">
-          <span class="ref-tag" style="color: #b8ff2c;">TÍCH HỢP MẶC ĐỊNH ANYWEAR (DECART AI)</span>
-          <h3 style="font-size: 20px; margin-bottom: 10px;">Thử Đồ Live Video Qua Camera &amp; Tự Động Nhận Diện</h3>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--text-muted);">
-            <li><strong style="color: var(--text-light);">① Nhúng 1 dòng code (~17 KB):</strong> Đặt thẻ <code>&lt;script src="https://anywear.decart.ai/widget/latest/anywear.js" async&gt;&lt;/script&gt;</code> ngay trước <code>&lt;/body&gt;</code>.</li>
-            <li><strong style="color: var(--text-light);">② Tự động quét &amp; gắn nút Try-On:</strong> Không cần gắn thẻ thủ công — công cụ tự động nhận diện 69 mẫu áo, váy, áo khoác Lalin và đính nút <strong>Try-On</strong>.</li>
-            <li><strong style="color: var(--text-light);">③ Live Video &amp; Gói Free Trial / Beta:</strong> Khách bấm Try-On là mở camera ghép đồ theo chuyển động thời gian thực (không cần tạo tài khoản; gói Free Trial tặng sẵn credit kiểm thử có giới hạn rate-limit).</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: TỦ ĐỒ SẢN PHẨM & DỊCH VỤ THUÊ/MUA (REF: MINDE.VN) -->
-  <section class="section-shell" id="product-showroom">
-    <div class="section-header-bar">
-      <div>
-        <span class="section-eyebrow">03 / SHOWROOM 69 SẢN PHẨM LALIN — REF: MINDE.VN × ANYWEAR (DECART AI)</span>
-        <h2 class="section-heading">
-          Tự Động Nhận Diện &amp; Gắn Nút <em>Try-On Mặc Định</em> Trên Mọi Thiết Kế
-        </h2>
-      </div>
-
-      <div class="section-controls">
-        <div class="pricing-mode-toggle" title="Chuyển đổi giữa chế độ Thuê Sự Kiện 3 Ngày (Minde.vn) và Mua Sở Hữu">
-          <button type="button" class="mode-pill active" data-price-mode="rent">Thuê Sự Kiện (Minde Rent)</button>
-          <button type="button" class="mode-pill" data-price-mode="buy">Mua Mới / May Đo</button>
-        </div>
-
-        <select class="sort-select" id="productSort" aria-label="Sắp xếp sản phẩm">
-          <option value="default">Mới nhất (Lalin)</option>
-          <option value="price-asc">Giá tăng dần</option>
-          <option value="price-desc">Giá giảm dần</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="productFilters" class="section-controls" style="margin-bottom: 32px;"></div>
-
-    <!-- Product Grid where Decart AI's anywear.js automatically pins .vton-btn (Try-On) on every product image -->
-    <div class="product-grid" id="productGrid"></div>
-
-    <div class="load-more-row">
-      <span id="productCountLabel" class="load-more-count"></span>
-      <button type="button" class="btn-secondary-outline" id="loadMoreBtn">Xem thêm sản phẩm</button>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       PRODUCT QUICK-VIEW, AI STYLIST & MINDE RENT/BUY ATELIER MODAL
-       (Clean product viewer + direct trigger to Anywear Decart AI Live Camera)
-       ========================================================================= -->
-  <div class="anywear-modal-backdrop" id="anywearModal" aria-hidden="true">
-    <div class="anywear-studio-window" role="dialog" aria-labelledby="studioProductTitle">
-      <!-- Universal Modal Close Button (Accessible & Always Visible on Desktop, Tablet & Mobile) -->
-      <button type="button" class="close-studio-btn aw-modal-top-close" id="modalTopCloseBtn" title="Đóng cửa sổ thử đồ (Esc)" aria-label="Đóng">✕</button>
-
-      <!-- Left: Clean High-Res Product Stage & Direct Anywear Camera Trigger -->
-      <div class="studio-viewport-panel" id="studioDropViewport">
-        <div class="studio-top-bar">
-          <div class="aw-live-bar-left">
-            <span class="aw-live-indicator is-live" id="studioLiveBadge">
-              <i class="aw-live-dot"></i>
-              <span id="studioLiveStatusText">ANYWEAR READY</span>
-            </span>
-            <span class="aw-wordmark">Anywear<i class="aw-dot-sep"></i>Decart AI</span>
-          </div>
-
-          <div class="aw-top-actions">
-            <div class="vton-mode-tabs" role="tablist" aria-label="Chế độ thử đồ">
-              <button type="button" class="dock-mini-btn active" id="tabModeLiveCamBtn" role="tab" aria-selected="true" title="Xem ảnh sản phẩm &amp; Mở Camera trực tiếp Anywear (Decart AI)">
-                🎥 Live Camera (Anywear)
-              </button>
-              <button type="button" class="dock-mini-btn" id="tabModeStaticPhotoBtn" role="tab" aria-selected="false" title="Tải 1 tấm ảnh chân dung tĩnh lên để ghép đồ bằng IDM-VTON / CatVTON / OOTDiffusion (0₫ phí bản quyền)">
-                📸 Ghép Ảnh Tĩnh (IDM-VTON)
-              </button>
-            </div>
-            <button type="button" class="dock-mini-btn" id="studioAddClothesBtn" title="Tải ảnh quần áo, dán screenshot (Ctrl+V) hoặc dán link">
-              + Thêm Đồ
-            </button>
-            <button type="button" class="dock-mini-btn active" id="studioLaunchDecartBtn" title="Mở Camera thử trực tiếp mẫu này bằng Anywear (Decart AI)">
-              ✦ Bật Camera
-            </button>
-          </div>
-        </div>
-
-        <!-- Main Product Image Stage -->
-        <div class="studio-visual-stage" id="studioVisualStage" data-decart-mobile-camera="user">
-          <img
-            src="https://cdn.hstatic.net/products/200000066564/ao_to_tam_co_yem_ha_lam_-_10___1__5b6bb708072c4121a149e3d168fedf21_1024x1024.jpg"
-            alt="Lalin Product Preview"
-            class="studio-model-img"
-            id="studioMainImage"
-            data-product-image="true"
-          />
-
-          <!-- ===============================================================
-               STATIC PHOTO VIRTUAL TRY-ON PANEL (IDM-VTON / CatVTON / OOTDiffusion)
-               Zero per-click licensing fee · Self-Hosted GPU or Free Quota API
-               =============================================================== -->
-          <div class="vton-static-panel" id="studioStaticPhotoPanel" hidden>
-            <!-- Top Config Strip: Open-Source Model + Garment Category + API Endpoint -->
-            <div class="vton-config-bar">
-              <div class="vton-config-row">
-                <div class="vton-field-group">
-                  <label for="vtonModelSelect">MÔ HÌNH OPEN-SOURCE:</label>
-                  <select id="vtonModelSelect" class="vton-select">
-                    <option value="idm-vton">IDM-VTON (yisol/IDM-VTON · Giữ nét gấm/tơ HD)</option>
-                    <option value="catvton">CatVTON (zhengchong/CatVTON · Nhẹ &lt;8GB VRAM)</option>
-                    <option value="ootdiffusion">OOTDiffusion (levihsu/OOTDiffusion · Half/Full Body)</option>
-                  </select>
-                </div>
-
-                <div class="vton-field-group">
-                  <label for="vtonCategorySelect">VÙNG TRANG PHỤC:</label>
-                  <select id="vtonCategorySelect" class="vton-select">
-                    <option value="upper_body">Thân trên (Áo / Cổ Yếm / Khoác)</option>
-                    <option value="dresses">Nguyên bộ / Đầm (Full-body / Dress)</option>
-                  </select>
-                </div>
-
-                <button type="button" class="dock-mini-btn" id="vtonToggleApiConfigBtn" title="Cấu hình Server GPU tự host hoặc Gradio API miễn phí">
-                  ⚙ Cấu hình API / GPU
-                </button>
-              </div>
-
-              <!-- Collapsible Self-Hosted / Free Gradio API Endpoint Drawer -->
-              <div class="vton-api-drawer" id="vtonApiDrawer" hidden>
-                <div class="vton-api-grid">
-                  <div>
-                    <label for="vtonEndpointInput">URL API Riêng (Self-Hosted GPU / FastAPI / Gradio Space):</label>
-                    <input
-                      type="text"
-                      id="vtonEndpointInput"
-                      class="vton-text-input"
-                      value="/api/vton/photo"
-                      placeholder="VD: /api/vton/photo hoặc https://your-gpu-server.com/api/vton/photo"
-                    />
-                  </div>
-                  <div>
-                    <label for="vtonHfTokenInput">HuggingFace Token (Tùy chọn — tăng quota Gradio miễn phí):</label>
-                    <input
-                      type="password"
-                      id="vtonHfTokenInput"
-                      class="vton-text-input"
-                      placeholder="hf_... (để trống nếu dùng Server nội bộ)"
-                    />
-                  </div>
-                </div>
-                <div class="vton-api-foot">
-                  <span>💡 Tự host <strong>IDM-VTON / CatVTON / OOTDiffusion</strong> trên GPU cá nhân hoặc Colab/RunPod rồi điền URL vào trên — <strong>0₫ phí bản quyền theo lượt bấm</strong>.</span>
-                  <button type="button" class="aw-copy-code-btn" id="vtonCopyServerCodeBtn">📋 Copy Code Python Server Mẫu</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Middle Interactive Stage: Portrait Input + Before/After Synthesized Result -->
-            <div class="vton-stage-body">
-              <!-- Portrait Upload & Sample Presets Strip -->
-              <div class="vton-portrait-strip">
-                <div class="vton-portrait-actions">
-                  <button type="button" class="btn-vton-upload" id="vtonUploadPortraitBtn" title="Chọn ảnh chân dung từ máy tính hoặc thư viện ảnh">
-                    📤 Tải Ảnh Chân Dung
-                  </button>
-                  <button type="button" class="btn-vton-selfie" id="vtonTakeSelfieBtn" title="Chụp ảnh selfie trực tiếp từ điện thoại hoặc webcam">
-                    🤳 Chụp Selfie
-                  </button>
-                  <input type="file" id="vtonPortraitFileInput" accept="image/*" hidden />
-                  <input type="file" id="vtonSelfieCaptureInput" accept="image/*" capture="user" hidden />
-
-                  <div class="vton-sample-Variable">
-                    <span class="vton-sample-label">Ma nơ canh chuẩn dáng:</span>
-                    <button type="button" class="vton-sample-chip active" data-sample-portrait="0">Nữ Haute Couture</button>
-                    <button type="button" class="vton-sample-chip" data-sample-portrait="1">Nam Athletic</button>
-                    <button type="button" class="vton-sample-chip" data-sample-portrait="2">Atelier Lanh Pháp</button>
-                    <button type="button" class="vton-sample-chip" data-sample-portrait="3">Studio Tối Giản</button>
-                  </div>
-                </div>
-
-                <button type="button" class="btn-vton-generate" id="vtonRunSynthesizeBtn">
-                  ✨ Ghép Đồ Lên Ảnh Tĩnh
-                </button>
-              </div>
-
-              <!-- Before / After Comparison Canvas Container -->
-              <div class="vton-canvas-viewport" id="vtonCanvasViewport">
-                <canvas id="vtonResultCanvas" width="900" height="1200"></canvas>
-
-                <!-- Processing Status Overlay -->
-                <div class="vton-loading-overlay" id="vtonLoadingOverlay" hidden>
-                  <div class="vton-spinner"></div>
-                  <p id="vtonLoadingStepText">Đang tách nền trang phục &amp; chạy mô hình IDM-VTON...</p>
-                  <small id="vtonLoadingSubText">Self-Hosted / Hybrid Open-Source VTON Pipeline · 0₫ Per-Click</small>
-                </div>
-
-                <!-- Floating Telemetry & Before/After Slider Pill -->
-                <div class="vton-hud-top">
-                  <span class="vton-engine-pill" id="vtonEngineBadge">✦ IDM-VTON · Sẵn sàng ghép ảnh tĩnh</span>
-                  <button type="button" class="vton-download-pill" id="vtonDownloadBtn" title="Tải ảnh kết quả thử đồ về máy">
-                    ⬇ Tải Ảnh (PNG)
-                  </button>
-                </div>
-
-                <!-- Interactive Before/After Wipe Slider + Fine-Tune Fit Bar -->
-                <div class="vton-bottom-hud">
-                  <div class="vton-wipe-row">
-                    <span>Ảnh gốc</span>
-                    <input type="range" id="vtonCompareSlider" min="0" max="100" value="100" aria-label="So sánh Trước và Sau khi ghép đồ" />
-                    <span id="vtonCompareLabel">Kết quả VTON: 100%</span>
-                  </div>
-
-                  <div class="vton-finetune-row" title="Tinh chỉnh vị trí và kích thước áo khớp với mọi góc chụp ảnh chân dung">
-                    <label>Trái/Phải <input type="range" id="vtonOffsetX" min="-140" max="140" value="0" /></label>
-                    <label>Cao/Thấp <input type="range" id="vtonOffsetY" min="-140" max="140" value="0" /></label>
-                    <label>Cỡ áo <input type="range" id="vtonScale" min="70" max="135" value="100" /></label>
-                    <label>Mở vai <input type="range" id="vtonShoulder" min="80" max="125" value="100" /></label>
-                    <button type="button" class="vton-reset-fit-btn" id="vtonResetFitBtn">Mặc định</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gemini Vision box_2d Garment Detection Overlay (from uiharu-kazari/anywear) -->
-          <div class="aw-box2d-overlay" id="studioBox2dOverlay" hidden>
-            <div class="aw-box2d-stage" id="studioBox2dStage">
-              <img id="studioBox2dImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Screenshot garment detection" />
-              <div id="studioBox2dBoxes" class="aw-box2d-boxes"></div>
-            </div>
-            <div class="aw-box2d-foot">
-              <span id="studioBox2dHint">AI đã phát hiện các vùng trang phục (box_2d) — bấm chọn món đồ để cắt &amp; đưa vào Anywear:</span>
-              <button type="button" class="dock-mini-btn" id="closeBox2dOverlayBtn">Đóng</button>
-            </div>
-          </div>
-
-          <!-- Drag & Drop Overlay inside Studio -->
-          <div class="aw-stage-drop-overlay" id="studioDropOverlay" aria-hidden="true">
-            <div class="aw-drop-inner">
-              <span>✦</span>
-              <p>Thả ảnh trang phục hoặc link vào đây để thử ngay với Anywear</p>
-            </div>
-          </div>
-
-          <!-- Add Clothes Sheet Overlay (Upload / Paste Link / Ctrl+V / Candidate Picker) -->
-          <div class="aw-add-sheet" id="studioAddSheet" hidden>
-            <div class="aw-sheet-head">
-              <h4>Thêm Trang Phục Thử Đồ (Anywear)</h4>
-              <button type="button" class="close-studio-btn" id="closeAddSheetBtn">✕</button>
-            </div>
-            <div class="aw-sheet-body">
-              <form class="aw-link-form" id="studioLinkForm">
-                <input
-                  type="url"
-                  id="studioLinkInput"
-                  placeholder="Dán link ảnh hoặc link sản phẩm (Lalin, ShopAnywear.com, Pinterest...)"
-                />
-                <button type="submit" class="btn-aw-use-link">Dùng Link</button>
-              </form>
-
-              <div class="aw-sheet-actions">
-                <button type="button" class="btn-aw-lime" id="studioUploadFileBtn">
-                  📁 Chọn Ảnh / Screenshot Từ Máy
-                </button>
-                <span class="aw-sheet-hint">Hoặc nhấn <kbd>Ctrl+V</kbd> / kéo thả ảnh từ bất kỳ web nào vào đây</span>
-              </div>
-
-              <!-- Candidate picker when a product page URL returns multiple images -->
-              <div id="studioCandidateBox" class="aw-candidate-box" hidden>
-                <p class="aw-candidate-title">Tìm thấy các ảnh trên trang sản phẩm — bấm vào ảnh bạn muốn mặc thử:</p>
-                <div class="aw-candidate-grid" id="studioCandidateGrid"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Bar: Recent Looks + Direct Anywear Camera Action -->
-        <div class="studio-bottom-bar">
-          <div class="aw-looks-tray">
-            <button type="button" class="aw-tray-upload-tile" id="trayQuickUploadBtn" title="Tải ảnh quần áo lên">
-              <span>+</span>
-              <small>Thêm ảnh</small>
-            </button>
-            <div class="aw-looks-list" id="studioLooksList"></div>
-          </div>
-
-          <div class="aw-cam-controls">
-            <button type="button" class="btn-aw-camera-start" id="modeWebcamBtn">
-              🎥 Bấm Try-On Camera (Anywear)
-            </button>
-            <button type="button" class="btn-aw-photo-vton" id="modeStaticPhotoBtn" title="Ghép thiết kế này lên ảnh chân dung tĩnh qua IDM-VTON / CatVTON / OOTDiffusion">
-              📸 Ghép Ảnh Tĩnh (IDM-VTON)
-            </button>
-            <button type="button" class="dock-mini-btn" id="studioDetectBox2dBtn" title="Quét tách vùng trang phục box_2d [ymin,xmin,ymax,xmax] bằng AI Vision">
-              🔍 Tách Vùng Áo
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Anywear Info, uiharu-kazari/anywear AI Stylist & Minde Rent / Buy Booking -->
-      <div class="studio-controls-panel">
-        <div class="studio-header-row">
-          <div>
-            <span class="ref-tag" id="studioProductCategory">LALIN.VN × ANYWEAR (DECART AI)</span>
-            <h3 id="studioProductTitle" style="font-family: var(--font-serif); font-size: 26px;">
-              Áo Tơ Tằm Cổ Yếm Hạ Lam
-            </h3>
-          </div>
-          <button type="button" class="close-studio-btn" id="closeAnywearModalBtn" title="Đóng (Esc)">✕</button>
-        </div>
-
-        <!-- Official Anywear (Decart AI) & ShopAnywear.com Banner -->
-        <div class="aw-cloud-bridge-box">
-          <div>
-            <span class="aw-bridge-label">ANYWEAR (DECART AI) · DEFAULT LIVE CAMERA WIDGET</span>
-            <p style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
-              Mở trực tiếp cửa sổ camera thời gian thực của <strong>Anywear (Decart AI)</strong> ngay trên trang hoặc khám phá kho đồ trên <strong>ShopAnywear.com</strong>.
-            </p>
-          </div>
-          <a href="https://shopanywear.com/store/" target="_blank" rel="noopener" class="btn-aw-external" id="openOfficialAnywearPopupBtn" title="Mở kho thử đồ trực tiếp trên https://shopanywear.com/store/">
-            ShopAnywear.com/store ↗
+          <a href="https://instagram.com/your.darcsport" target="_blank" rel="noopener noreferrer" class="cta-pill" style="min-height:44px;padding:0 20px;">
+            DM @your.darcsport →
           </a>
         </div>
 
-        <!-- Size & Color Picker (from Lalin variants) -->
-        <div class="control-group">
-          <div class="control-group-title">
-            <span>CHỌN SIZE, MÀU &amp; GÓC ẢNH</span>
-            <a id="studioLalinLink" href="https://lalin.vn" target="_blank" rel="noopener" style="color: var(--accent-jade); text-decoration: none;">Xem trên Lalin.vn ↗</a>
-          </div>
-          <div class="option-chips" id="studioSizeChips"></div>
-          <div class="option-chips" id="studioColorChips" style="margin-top: 8px;"></div>
-          <div class="studio-thumbs" id="studioThumbs"></div>
+        <div class="footer-col">
+          <h4 class="mono">Shop</h4>
+          <ul>
+            <li><a href="#rail">The Rail (30 Tees)</a></li>
+            <li><a href="#looks">She Looks Runway</a></li>
+            <li><a href="#orbit">Footwear &amp; Headwear</a></li>
+            <li><a href="#she">Shop All</a></li>
+          </ul>
         </div>
 
-        <!-- Minde Rental vs Purchase Action Box -->
-        <div class="control-group" style="border-color: rgba(201, 169, 110, 0.4);">
-          <div class="control-group-title">
-            <span>ĐẶT THUÊ SỰ KIỆN HOẶC MUA SỞ HỮU (MINDE.VN × LALIN.VN)</span>
-          </div>
-          <div class="price-matrix-box" style="margin-bottom: 14px;">
-            <div class="price-col highlighted">
-              <span class="price-label">Giá Thuê 3 Ngày (Minde)</span>
-              <span class="price-val rent-color" id="studioRentPrice">420.000₫</span>
-            </div>
-            <div class="price-col">
-              <span class="price-label">Giá Mua Sở Hữu (Lalin)</span>
-              <span class="price-val" id="studioBuyPrice">1.490.000₫</span>
-            </div>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <button type="button" class="btn-primary-red" id="studioConfirmRentBtn" style="justify-content: center; padding: 13px;">
-              Thuê Ngay (Minde)
-            </button>
-            <button type="button" class="btn-secondary-outline" id="studioConfirmBuyBtn" style="justify-content: center; padding: 13px;">
-              Mua / Đặt May Riêng
-            </button>
-          </div>
+        <div class="footer-col">
+          <h4 class="mono">Drops</h4>
+          <ul>
+            <li><a href="#hero" onclick="window.setHeroDrop && window.setHeroDrop(0)">Man vs. Machine</a></li>
+            <li><a href="#hero" onclick="window.setHeroDrop && window.setHeroDrop(1)">Attack on Titan</a></li>
+            <li><a href="#hero" onclick="window.setHeroDrop && window.setHeroDrop(2)">A Darc Christmas</a></li>
+          </ul>
         </div>
 
-        <!-- AI Stylist Verdict Hang-Tag + Occasion Selector (from uiharu-kazari/anywear) -->
-        <div class="control-group aw-api-verdict-group">
-          <div class="control-group-title">
-            <span>✦ AI STYLIST VERDICT &amp; DỊP MẶC (/api/stylist/verdict)</span>
-            <button type="button" class="aw-mini-action-link" id="rejudgeVerdictBtn">Đánh giá lại ↻</button>
-          </div>
-          <div class="aw-occasion-chips" id="studioOccasionChips">
-            <button type="button" class="aw-occ-chip active" data-occasion="Dạo phố thường ngày">Dạo phố</button>
-            <button type="button" class="aw-occ-chip" data-occasion="Công sở thanh lịch">Công sở</button>
-            <button type="button" class="aw-occ-chip" data-occasion="Buổi hẹn đầu tiên">Hẹn hò đầu</button>
-            <button type="button" class="aw-occ-chip" data-occasion="Khách mời tiệc cưới">Tiệc cưới</button>
-            <button type="button" class="aw-occ-chip" data-occasion="Dạ tiệc đêm sang trọng">Dạ tiệc đêm</button>
-            <button type="button" class="aw-occ-chip" data-occasion="Chụp ảnh Lookbook">Lookbook</button>
-          </div>
-
-          <div class="aw-verdict-hangtag" id="studioVerdictHangtag">
-            <div class="aw-hangtag-hole"></div>
-            <div class="aw-verdict-top">
-              <span class="aw-verdict-badge wear_it" id="verdictBadgeLabel">✓ Wear it · Mặc ngay</span>
-              <span class="aw-verdict-score" id="verdictScoreValue">96/100</span>
-            </div>
-            <p class="aw-verdict-headline" id="verdictHeadlineText">
-              “Phom lụa tơ tằm tôn bờ vai thanh thoát và cực kỳ ăn ảnh dưới ánh sáng tự nhiên.”
-            </p>
-            <ul class="aw-verdict-reasons" id="verdictReasonsList"></ul>
-            <div class="aw-verdict-harmony" id="verdictHarmonyBox">
-              Hợp tông da hôm nay: Sắc áo giúp trung hòa sắc đỏ nhẹ và làm sáng vùng xương quai xanh.
-            </div>
-            <div class="aw-verdict-pairings" id="verdictPairingChips"></div>
-          </div>
-        </div>
-
-        <!-- YouCam AI Skin Analysis & Daily Color Palette Brief -->
-        <div class="control-group aw-api-skin-group">
-          <div class="control-group-title">
-            <span>✦ SKIN TODAY &amp; BẢU MÀU HỢP DA (/api/skin/brief)</span>
-            <div style="display: flex; gap: 6px;">
-              <button type="button" class="aw-mini-action-link" id="uploadSelfieSkinBtn">+ Ảnh Selfie</button>
-              <button type="button" class="aw-mini-action-link" id="runSkinAiBtn">Đọc Da AI ✨</button>
-              <input type="file" id="skinSelfieFileInput" accept="image/*" hidden />
-            </div>
-          </div>
-
-          <div class="aw-skin-scores-grid" id="skinScoresGrid"></div>
-
-          <div class="aw-skin-brief-box" id="skinBriefBox">
-            <div class="aw-skin-brief-headline" id="skinBriefHeadline">“Làn da đủ ẩm, độ rạng rỡ tốt — ưu tiên tông tơ ngọc &amp; pastel dịu”</div>
-            <p class="aw-skin-brief-summary" id="skinBriefSummary">
-              Chỉ số Độ ẩm (88) và Độ mịn (85) nổi bật. Nên ưu tiên các gam màu phản xạ ánh sáng mềm quanh cổ.
-            </p>
-            <div class="aw-palette-label">BẢNG MÀU NÊN MẶC HÔM NAY (WEAR / AVOID):</div>
-            <div class="aw-palette-swatches" id="skinPaletteSwatches"></div>
-          </div>
-        </div>
-
-        <!-- On-Device Saved Lookbook -->
-        <div class="control-group" id="savedLookbookSection">
-          <div class="control-group-title">
-            <span>✦ TỦ LOOKBOOK ĐÃ CHẤM ĐIỂM (SAVED LOOKS)</span>
-            <button type="button" class="aw-mini-action-link" id="saveCurrentLookBtn">+ Lưu Look Này</button>
-          </div>
-          <div class="aw-saved-lookbook-row" id="savedLookbookRow"></div>
-        </div>
-
-        <!-- Fit Score & Body Measurement Size Recommender -->
-        <div class="fit-score-banner">
-          <div>
-            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase;">
-              GỢI Ý BẢNG SIZE CHUẨN LALIN.VN
-            </div>
-            <div style="font-size: 13px; margin-top: 2px;" id="studioRecommendedSize">
-              Khuyên dùng: <strong>Size S (bảng size Lalin)</strong>
-            </div>
-          </div>
-          <div class="fit-score-number" id="studioFitPercent">98%</div>
-        </div>
-
-        <div class="control-group">
-          <div class="control-group-title">
-            <span>SỐ ĐO ĐỂ GỢI Ý SIZE LALIN</span>
-            <span id="bodySummaryLabel" style="color: var(--accent-jade);">163cm • 50kg • Eo 64cm</span>
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Chiều cao</span>
-              <strong id="valHeight">163 cm</strong>
-            </div>
-            <input type="range" id="inputHeight" min="148" max="185" value="163" />
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Cân nặng</span>
-              <strong id="valWeight">50 kg</strong>
-            </div>
-            <input type="range" id="inputWeight" min="40" max="85" value="50" />
-          </div>
-
-          <div class="slider-row">
-            <div class="slider-label-line">
-              <span>Vòng eo</span>
-              <strong id="valWaist">64 cm</strong>
-            </div>
-            <input type="range" id="inputWaist" min="56" max="88" value="64" />
-          </div>
-        </div>
-
-        <!-- Environment & Lighting Filter Preview -->
-        <div class="control-group">
-          <div class="control-group-title">
-            <span>BỐI CẢNH ÁNH SÁNG THAM KHẢO</span>
-            <span id="lightingModeLabel">Nắng Sớm Hà Nội</span>
-          </div>
-          <div class="scene-switcher-btns">
-            <button type="button" class="scene-btn active" data-light="daylight">Nắng Sớm (Lalin)</button>
-            <button type="button" class="scene-btn" data-light="redvilla">Biệt Thự Đỏ (Stressmama)</button>
-            <button type="button" class="scene-btn" data-light="gala">Dạ Tiệc Đêm (Minde)</button>
-          </div>
+        <div class="footer-col">
+          <h4 class="mono">Chính Sách</h4>
+          <ul>
+            <li>100% Authentic USA</li>
+            <li>Freeship toàn quốc</li>
+            <li>Tỷ giá: 1 USD ≈ 26.300₫</li>
+            <li>Đổi size linh hoạt</li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Bag Drawer -->
-  <div class="bag-drawer-backdrop" id="bagDrawer" aria-hidden="true">
-    <aside class="bag-drawer" role="dialog" aria-label="Tủ thử và giỏ hàng">
-      <div class="bag-drawer-head">
-        <h3 style="font-family: var(--font-serif); font-size: 26px;">Tủ Thử &amp; Giỏ</h3>
-        <button type="button" class="close-studio-btn" id="closeBagBtn" title="Đóng">✕</button>
+      <div class="footer-bottom">
+        <span>© 2026 DARCSPORT IN VIETNAM · Upgraded Streetwear Edition</span>
+        <span class="mono">BUILT WITH ACETERNITY &amp; MAGIC UI PATTERNS</span>
       </div>
-      <div class="bag-items" id="bagItems"></div>
-      <div class="bag-drawer-foot">
-        <div class="bag-total-row"><span>Tạm tính</span><strong id="bagTotal">0₫</strong></div>
-        <button type="button" class="btn-primary-red" id="checkoutBtn" style="width: 100%; justify-content: center;">Tiến hành đặt hàng</button>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast-notification" id="toastNotification"></div>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <a href="#" class="brand-logo" style="margin-bottom: 12px;">
-          <span class="brand-dot"></span> ATELIER V.26
-        </a>
-        <p style="color: var(--text-muted); font-size: 13px; max-width: 340px;">
-          Nền tảng thời trang tương tác kết hợp tinh hoa BST thiết kế <strong>Lalin.vn</strong>, cá tính thị giác <strong>Stressmama.vn</strong> và dịch vụ thuê/mua đồ hiệu <strong>Minde.vn</strong> cùng công cụ thử đồ ảo mặc định <strong>Anywear (thuộc Decart AI)</strong>.
-        </p>
-      </div>
-      <div class="footer-col">
-        <h4>Cảm Hứng Bộ Sưu Tập (Lalin)</h4>
-        <ul>
-          <li><a href="#lookbook-section">Áo Tơ Tằm &amp; Cổ Yếm</a></li>
-          <li><a href="#lookbook-section">Áo Gấm &amp; Taffeta Đính Kết</a></li>
-          <li><a href="#lookbook-section">Áo Choàng Ren &amp; Cài Áo</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Không Gian Thị Giác (Stressmama)</h4>
-        <ul>
-          <li><a href="#visual-manifesto">The Big Kids Visual</a></li>
-          <li><a href="#visual-manifesto">Biệt Thự Đỏ Thảo Điền</a></li>
-          <li><a href="#visual-manifesto">Streetwear × Tailored Edge</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Anywear (Decart AI) Virtual Try-On</h4>
-        <ul>
-          <li><a href="#anywear-extension-hub">Cơ Chế Nhúng 1 Dòng Code &amp; Free Trial</a></li>
-          <li><a href="https://shopanywear.com/store/" target="_blank" rel="noopener">ShopAnywear.com/store — Kho Thử Đồ Trực Tuyến ↗</a></li>
-          <li><a href="https://github.com/uiharu-kazari/anywear" target="_blank" rel="noopener">API AnyWear (Skin AI + VTO + Stylist Verdict) ↗</a></li>
-        </ul>
-      </div>
-    </div>
-    <div style="border-top: 1px solid var(--border-subtle); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">
-      <span>© 2026 ATELIER INTERACTIVE • POWERED BY ANYWEAR (DECART AI) DEFAULT WIDGET &amp; SHOPANYWEAR.COM/STORE</span>
-      <span>REF: LALIN.VN × STRESSMAMA.VN × MINDE.VN</span>
     </div>
   </footer>
 
-  <script src="lalin-data.js"></script>
-  <script src="app.js"></script>
-  <!-- Free Client-Side AR (MediaPipe PoseLandmarker) + Open-Source Hugging Face VTON Widget (0đ/click) -->
-  <script type="module" src="./vton-widget.js"></script>
+  <!-- ==================== PRODUCT FOCUS / DETAIL MODAL (#focus) ==================== -->
+  <div id="focusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
+    <div class="focus-dialog">
+      <div class="focus-stage">
+        <img id="focusImg" class="focus-main-img" src="" alt="Product Detail" />
+        <div id="focusViewTabs" class="focus-view-tabs"></div>
+      </div>
+
+      <div class="focus-info">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+            <span id="focusMetaTag" class="mono" style="color:var(--mute);">SHE · JERSEY</span>
+            <button type="button" id="focusCloseBtn" class="icon-btn" aria-label="Đóng chi tiết">✕</button>
+          </div>
+          <h3 id="focusTitle" class="wide" style="margin:0 0 8px;font-size:clamp(22px,2.5vw,32px);">Product Title</h3>
+          <div id="focusColor" style="color:var(--mute);font-size:14px;margin-bottom:14px;">Colorway</div>
+          <div id="focusPrice" class="mono" style="font-size:18px;font-weight:700;color:var(--bone);margin-bottom:22px;">0₫</div>
+
+          <div class="mono" style="color:var(--mute);margin-bottom:10px;">CHỌN SIZE:</div>
+          <div id="focusSizes" class="focus-size-grid"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" id="focusAddBtn" class="primary-add-btn">Add to bag</button>
+          <div class="mono" style="text-align:center;color:var(--mute);">Authentic USA · Freeship toàn quốc · Đổi size trong giỏ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FULL CRUD SLIDE-OVER CART DRAWER (#cart) ==================== -->
+  <div id="cartBg" class="cart-backdrop"></div>
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
+    <div class="cart-head">
+      <div>
+        <div class="mono" style="color:var(--mute-dark);">YOUR PACK BAG</div>
+        <h3 class="wide" style="margin:4px 0 0;font-size:24px;">GIỎ HÀNG (<span id="cartHeadCount">0</span>)</h3>
+      </div>
+      <button type="button" id="cartCloseBtn" class="ctrl-circle" aria-label="Đóng giỏ hàng">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartList"></div>
+
+    <div class="cart-foot">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span class="mono" style="color:var(--mute-dark);">TẠM TÍNH (FREESHIP)</span>
+        <strong id="cartSubtotal" style="font-size:20px;font-family:var(--font-mono);">0₫</strong>
+      </div>
+      <button type="button" id="orderIgBtn" class="cart-order-btn">Order via Instagram DM (Copy Đơn) →</button>
+      <button type="button" id="copyOrderBtn" class="cart-order-btn secondary">📋 Copy Tóm Tắt Đơn Hàng (Gửi Zalo / IG)</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="darcsport-data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
