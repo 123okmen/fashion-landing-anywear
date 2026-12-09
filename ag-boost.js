@@ -38,7 +38,6 @@
 
   function boot() {
     hardenAndOptimize(d);
-    initReveal();
     if ("MutationObserver" in window) {
       var mo = new MutationObserver(function (muts) {
         for (var i = 0; i < muts.length; i++) {

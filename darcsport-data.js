@@ -23,19 +23,19 @@ window.DARCSPORT_DATA = (() => {
 
   const HERO = [
     {
-      img: imgUrl("CV1_448c76b8-414c-4b71-b7dc-30a4960b74e8.jpg", 1800),
+      img: imgUrl("CV1_448c76b8-414c-4b71-b7dc-30a4960b74e8.jpg", 1200),
       kick: "IN STOCK & PRE-ORDER · DROP 01",
       title: "Man vs. Machine",
       desc: "Chrome thorns, cyber skulls and raw-hem heavyweight cuts. Bộ sưu tập mới nhất đã cập bến Việt Nam."
     },
     {
-      img: imgUrl("SZ11.jpg", 1800),
+      img: imgUrl("SZ11.jpg", 1200),
       kick: "LIMITED COLLAB · DROP 02",
       title: "Attack on Titan",
       desc: "Darc Sport × Attack on Titan. Thiết kế giới hạn chính hãng nhập Mỹ — Freeship toàn quốc."
     },
     {
-      img: imgUrl("DF22.jpg", 1800),
+      img: imgUrl("DF22.jpg", 1200),
       kick: "HOLIDAY SHOP · DROP 03",
       title: "A Darc Christmas",
       desc: "Quà tặng dành riêng cho The Pack. Wolves Forever — Never Ever Give Up."

@@ -60,7 +60,9 @@
     byId("heroTitle").textContent = h.title;
     byId("heroDesc").textContent = h.desc;
     document.querySelectorAll(".hero-dot-btn").forEach((b, i) => {
-      b.classList.toggle("active", i === heroIdx);
+      const isAct = i === heroIdx;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
     });
   }
 
@@ -68,7 +70,7 @@
     const dots = byId("heroDots");
     dots.innerHTML = DATA.HERO.map(
       (h, i) =>
-        `<button type="button" class="hero-dot-btn ${i === 0 ? "active" : ""}" data-hero="${i}">0${i + 1} / 0${DATA.HERO.length}</button>`
+        `<button type="button" role="tab" aria-selected="${i === 0 ? "true" : "false"}" class="hero-dot-btn ${i === 0 ? "active" : ""}" data-hero="${i}">0${i + 1} / 0${DATA.HERO.length}</button>`
     ).join("");
     dots.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-hero]");
@@ -98,7 +100,7 @@
       <button type="button" class="story-btn" data-story="${i}">
         <span class="story-ring">
           <span class="story-ring-inner">
-            <img src="${esc(s.img)}" alt="${esc(s.label)}" loading="lazy" />
+            <img src="${esc(s.img)}" alt="${esc(s.label)}" width="76" height="76" loading="lazy" decoding="async" />
           </span>
         </span>
         <span class="mono">${esc(s.label)}</span>
@@ -124,7 +126,7 @@
       <button type="button" class="rail-item" data-rail-idx="${i}">
         <div class="rail-hook" aria-hidden="true"></div>
         <div class="rail-card">
-          <img src="${esc(t.img)}" alt="${esc(t.fullName)}" loading="lazy" />
+          <img src="${esc(t.img)}" alt="${esc(t.fullName)}" width="218" height="291" loading="lazy" decoding="async" />
           <span class="hangtag mono">#${t.index} · DM</span>
         </div>
         <div class="rail-meta">
@@ -171,10 +173,10 @@
       .map(
         (it, k) => `
       <div class="look-item-row" data-look-row="${k}">
-        <img class="look-item-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" data-open-look-item="${k}" loading="lazy" />
+        <img class="look-item-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" width="64" height="78" data-open-look-item="${k}" loading="lazy" decoding="async" />
         <div style="min-width:0;cursor:pointer;" data-open-look-item="${k}">
           <div class="mono" style="color:var(--mute);font-size:10px;">0${k + 1} · ${esc(it.subcat)}</div>
-          <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.name)}</div>
+          <div style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.name)}</div>
           <div class="mono" style="color:var(--bone);margin-top:3px;">${formatMoney(it.priceUsd)}</div>
         </div>
         <button type="button" class="look-item-add" data-add-look-item="${k}" aria-label="Thêm ${esc(it.name)} vào giỏ">+</button>
@@ -229,7 +231,7 @@
       lk.items.forEach((it) => {
         addItemToCart({ ...it, fullName: `${it.name} | ${it.color}`, category: "She", tag: "SHE", imgAlt: it.img }, it.sizes[1] || it.sizes[0], true);
       });
-      showToast(`✨ Đã thêm trọn bộ "${lk.name}" (${lk.items.length} món) vào giỏ!`);
+      showToast(`Đã thêm trọn bộ "${lk.name}" (${lk.items.length} món) vào giỏ.`);
       openCart();
     };
 
@@ -243,11 +245,11 @@
       (o, i) => `
       <button type="button" class="orbit-card" data-orbit-idx="${i}">
         <div class="orbit-img-box">
-          <img src="${esc(o.img)}" alt="${esc(o.fullName)}" loading="lazy" />
+          <img src="${esc(o.img)}" alt="${esc(o.fullName)}" width="275" height="275" loading="lazy" decoding="async" />
         </div>
         <div class="orbit-body">
           <div class="mono" style="color:var(--mute-dark);font-size:10px;">${esc(o.tag)} · 0${i + 1}</div>
-          <div style="font-weight:800;font-size:15px;margin:4px 0 6px;line-height:1.25;">${esc(o.name)}</div>
+          <div style="font-weight:600;font-size:15px;margin:4px 0 6px;line-height:1.25;">${esc(o.name)}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <span style="font-size:12px;color:var(--mute-dark);">${esc(o.color)}</span>
             <span class="mono" style="font-weight:700;color:var(--ink);">${formatMoney(o.priceUsd)}</span>
@@ -301,8 +303,8 @@
         <div class="card-top">
           <div class="card-media" data-open-id="${esc(p.id)}">
             <span class="card-tag mono">${esc(p.tag)}</span>
-            <img class="img-a" src="${esc(p.img)}" alt="${esc(p.fullName)}" loading="lazy" />
-            ${p.imgAlt && p.imgAlt !== p.img ? `<img class="img-b" src="${esc(p.imgAlt)}" alt="${esc(p.name)} flatlay" loading="lazy" />` : ""}
+            <img class="img-a" src="${esc(p.img)}" alt="${esc(p.fullName)}" width="300" height="400" loading="lazy" decoding="async" />
+            ${p.imgAlt && p.imgAlt !== p.img ? `<img class="img-b" src="${esc(p.imgAlt)}" alt="${esc(p.name)} flatlay" width="300" height="400" loading="lazy" decoding="async" />` : ""}
           </div>
           <div class="card-qa">
             <span class="qa-label mono">QUICK ADD SIZE</span>
@@ -331,7 +333,9 @@
   function setGridFilter(filter) {
     currentFilter = filter;
     document.querySelectorAll("#gFilter .filter-chip").forEach((c) => {
-      c.classList.toggle("active", c.dataset.filter === filter);
+      const isAct = c.dataset.filter === filter;
+      c.classList.toggle("active", isAct);
+      c.setAttribute("aria-selected", isAct ? "true" : "false");
     });
     renderGrid();
   }
@@ -456,7 +460,7 @@
       addItemToCart(focusProd, focusSize);
       const btn = byId("focusAddBtn");
       btn.classList.add("done");
-      btn.textContent = `✓ Đã thêm Size ${focusSize} vào giỏ!`;
+      btn.textContent = `Đã thêm Size ${focusSize} vào giỏ`;
       setTimeout(() => {
         closeFocusModal();
         openCart();
@@ -500,7 +504,7 @@
     }
     saveCart();
     renderCart();
-    if (!silent) showToast(`🛍️ Đã thêm "${prod.name}" (Size ${size}) vào giỏ!`);
+    if (!silent) showToast(`Đã thêm "${prod.name}" (Size ${size}) vào giỏ.`);
   }
 
   function renderCart() {
@@ -511,9 +515,9 @@
     const list = byId("cartList");
     if (!cart.length) {
       list.innerHTML = `<div style="text-align:center;padding:56px 16px;color:var(--mute-dark);">
-        <div style="font-size:32px;margin-bottom:8px;">🐺</div>
-        <div style="font-weight:800;margin-bottom:4px;">Giỏ hàng của bạn đang trống</div>
-        <div style="font-size:13px;">Chọn sản phẩm ở The Rail, She Looks hoặc Shop the Pack nhé!</div>
+        <div style="display:flex;justify-content:center;margin-bottom:12px;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div style="font-weight:600;margin-bottom:4px;">Giỏ hàng của bạn đang trống</div>
+        <div style="font-size:13px;">Chọn sản phẩm ở The Rail, She Looks hoặc Shop the Pack.</div>
       </div>`;
       byId("cartSubtotal").textContent = "0₫";
       return;
@@ -523,9 +527,9 @@
       .map(
         (c, idx) => `
       <div class="cart-row" data-cart-idx="${idx}">
-        <img src="${esc(c.img)}" alt="${esc(c.name)}" />
+        <img src="${esc(c.img)}" alt="${esc(c.name)}" width="72" height="92" decoding="async" />
         <div style="min-width:0;">
-          <div style="font-weight:800;font-size:14px;line-height:1.25;">${esc(c.name)}</div>
+          <div style="font-weight:600;font-size:14px;line-height:1.25;">${esc(c.name)}</div>
           <div style="font-size:12px;color:var(--mute-dark);margin-top:2px;">${esc(c.color)} · <strong>${formatMoney(c.priceUsd)}</strong></div>
           <div class="cart-controls">
             <select class="cart-size-select" data-cart-size="${idx}" aria-label="Đổi size">
@@ -554,7 +558,7 @@
   }
 
   function buildOrderText() {
-    const lines = ["🐺 ĐƠN ĐẶT HÀNG DARCSPORT IN VIETNAM:"];
+    const lines = ["ĐƠN ĐẶT HÀNG DARCSPORT IN VIETNAM:"];
     cart.forEach((c, i) => {
       lines.push(`${i + 1}. ${c.name} (${c.color}) — Size ${c.size} × ${c.qty} — ${formatMoney(c.priceUsd)}`);
     });
@@ -610,7 +614,7 @@
         cart.splice(i, 1);
         saveCart();
         renderCart();
-        showToast("🗑️ Đã xóa sản phẩm khỏi giỏ hàng");
+        showToast("Đã xóa sản phẩm khỏi giỏ hàng");
       }
     });
 
@@ -621,28 +625,28 @@
       if (cart[i]) {
         cart[i].size = sel.value;
         saveCart();
-        showToast(`✅ Đã đổi sang Size ${sel.value}`);
+        showToast(`Đã đổi sang Size ${sel.value}`);
       }
     });
 
     byId("copyOrderBtn").onclick = () => {
       if (!cart.length) {
-        showToast("⚠️ Giỏ hàng đang trống!");
+        showToast("Giỏ hàng đang trống.");
         return;
       }
       const txt = buildOrderText();
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      showToast("📋 Đã copy chi tiết đơn hàng — dán gửi Zalo / Instagram ngay!");
+      showToast("Đã copy chi tiết đơn hàng — dán gửi Zalo / Instagram.");
     };
 
     byId("orderIgBtn").onclick = () => {
       if (!cart.length) {
-        showToast("⚠️ Giỏ hàng đang trống!");
+        showToast("Giỏ hàng đang trống.");
         return;
       }
       const txt = buildOrderText();
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-      showToast("📋 Đã copy đơn! Đang mở Instagram @your.darcsport...");
+      showToast("Đã copy đơn. Đang mở Instagram @your.darcsport...");
       window.open("https://instagram.com/your.darcsport", "_blank", "noopener,noreferrer");
     };
   }
@@ -678,11 +682,13 @@
   /* ==================== 10. STUDIO / DARK DROP THEME TOGGLE ==================== */
   function initThemeToggle() {
     const btn = byId("themeToggleBtn");
+    const sunSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+    const moonSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="m12 3 4.5 9-4.5 9"/></svg>`;
     const apply = (mode) => {
       const m = mode === "studio" ? "studio" : "dark";
       document.documentElement.setAttribute("data-fashion-theme", m);
       try { localStorage.setItem("darcsport_theme", m); } catch {}
-      if (btn) btn.textContent = m === "studio" ? "☀" : "◐";
+      if (btn) btn.innerHTML = m === "studio" ? sunSvg : moonSvg;
     };
     let saved = "dark";
     try { saved = localStorage.getItem("darcsport_theme") || "dark"; } catch {}
@@ -692,7 +698,7 @@
         const cur = document.documentElement.getAttribute("data-fashion-theme");
         const next = cur === "studio" ? "dark" : "studio";
         apply(next);
-        showToast(next === "studio" ? "☀️ Đã chuyển sang chế độ Studio Sáng" : "🌙 Đã chuyển sang chế độ Dark Drop");
+        showToast(next === "studio" ? "Đã chuyển sang chế độ Studio Sáng" : "Đã chuyển sang chế độ Dark Drop");
       };
     }
   }
