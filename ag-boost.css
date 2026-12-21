@@ -1,16 +1,92 @@
-/* Antigravity Web Boost Pack: Anti-Lag + GPU Motion + A11y (<1.5KB) */
-html { scroll-behavior: smooth; }
-a, button, [role="button"], input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Universal Screen Shield v3: Autofit + Fluid Clamp + 100dvh + Safe-Area + WCAG AAA Touch + GPU Scroll */
+:root {
+  --pad-top: 0px;
+  --pad-bottom: 0px;
+  --pad-left: 0px;
+  --pad-right: 0px;
+  --ag-dvh: 1vh;
+  --ag-vw: 1vw;
+  --ag-scale: 1;
+  --ag-fluid-body: clamp(14px, 1.2vw + 10px, 20px);
+  --ag-fluid-pad: clamp(12px, 2vw, 28px);
+  --ag-fluid-gap: clamp(10px, 1.6vw, 24px);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  touch-action: manipulation;
+}
+
+body {
+  overflow-x: clip;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ag-full-vh {
+  height: 100vh;
+  height: calc(var(--ag-dvh, 1vh) * 100);
+  height: 100dvh;
+  min-height: 100dvh;
+}
+
+.ag-min-vh {
+  min-height: 100vh;
+  min-height: calc(var(--ag-dvh, 1vh) * 100);
+  min-height: 100dvh;
+}
+
+.ag-safe-area {
+  padding-top: max(var(--pad-top, 0px), env(safe-area-inset-top, 0px));
+  padding-bottom: max(var(--pad-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--pad-left, 0px), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--pad-right, 0px), env(safe-area-inset-right, 0px));
+}
+
+a, button, [role="button"], input, select, textarea, summary, label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, [role="button"], summary, select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), nav a, header a, footer a, .btn, .icon-btn) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color, #e6c268);
+  outline-offset: 2px;
+}
+
 footer {
   content-visibility: auto;
   contain-intrinsic-size: 0 360px;
 }
+
+.ag-gpu-scroll,
+.story-row,
+.rail-scroller,
+.orbit-scroller,
+.cart-items,
+.mobile-nav-links,
+.focus-dialog {
+  transform: translateZ(0);
+  -webkit-overflow-scrolling: touch;
+}
+
 img[loading="lazy"] { transition: opacity 0.2s ease-out; }
-html.ag-lite-perf *, html.ag-lite-perf *::before, html.ag-lite-perf *::after {
+
+html.ag-lite-perf *,
+html.ag-lite-perf *::before,
+html.ag-lite-perf *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   animation-duration: 0.01ms !important;
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

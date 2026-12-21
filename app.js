@@ -14,7 +14,68 @@
   if (!DATA) return;
 
   const CART_KEY = "darcsport_vn_cart_v2";
+  const FAVS_KEY = "darcsport_vn_favs_v1";
+  const RECENT_KEY = "darcsport_vn_recent_v1";
   const byId = (id) => document.getElementById(id);
+  let lastTriggerEl = null;
+
+  function readList(key) {
+    try {
+      const x = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(x) ? x : [];
+    } catch { return []; }
+  }
+  function writeList(key, arr) {
+    try { localStorage.setItem(key, JSON.stringify(arr)); } catch {}
+  }
+
+  let favIds = readList(FAVS_KEY);
+  let recentItems = readList(RECENT_KEY);
+
+  function syncSavedChip() {
+    const chip = byId("savedFilterChip");
+    if (!chip) return;
+    chip.hidden = favIds.length === 0;
+    chip.textContent = `Đã lưu (${favIds.length})`;
+  }
+
+  function toggleFav(prodId) {
+    if (!prodId) return;
+    const exists = favIds.includes(prodId);
+    favIds = exists ? favIds.filter((id) => id !== prodId) : [prodId, ...favIds].slice(0, 40);
+    writeList(FAVS_KEY, favIds);
+    syncSavedChip();
+    const favBtn = byId("focusFavBtn");
+    if (favBtn && focusProd && focusProd.id === prodId) {
+      favBtn.setAttribute("aria-pressed", exists ? "false" : "true");
+    }
+    showToast(exists ? "Đã bỏ khỏi danh sách yêu thích" : "Đã lưu mẫu vào yêu thích");
+    if (currentFilter === "Saved") renderGrid();
+  }
+
+  function trackRecent(prod) {
+    if (!prod || !prod.id) return;
+    recentItems = [
+      { id: prod.id, name: prod.name, color: prod.color || "", img: prod.img, priceUsd: prod.priceUsd },
+      ...recentItems.filter((x) => x.id !== prod.id)
+    ].slice(0, 6);
+    writeList(RECENT_KEY, recentItems);
+    renderRecent();
+  }
+
+  function renderRecent() {
+    const sec = byId("recentSection");
+    const row = byId("recentRow");
+    if (!sec || !row) return;
+    if (!recentItems.length) { sec.hidden = true; row.innerHTML = ""; return; }
+    sec.hidden = false;
+    row.innerHTML = recentItems.map((it) => `
+      <button type="button" class="recent-pill" data-recent-id="${esc(it.id)}">
+        <img src="${esc(it.img)}" alt="${esc(it.name)}" width="36" height="46" loading="lazy" decoding="async" />
+        <span style="text-align:left;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;">${esc(it.name)}</span>
+      </button>
+    `).join("");
+  }
 
   function esc(s) {
     return String(s ?? "")
@@ -78,6 +139,20 @@
       renderHero(Number(btn.dataset.hero));
       resetHeroTimer();
     });
+    const heroEl = byId("hero");
+    if (heroEl) {
+      let sx = 0;
+      heroEl.addEventListener("mouseenter", () => clearInterval(heroTimer), { passive: true });
+      heroEl.addEventListener("mouseleave", resetHeroTimer, { passive: true });
+      heroEl.addEventListener("touchstart", (e) => { sx = e.touches[0]?.clientX || 0; }, { passive: true });
+      heroEl.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - sx;
+        if (Math.abs(dx) > 48) {
+          renderHero(heroIdx + (dx < 0 ? 1 : -1));
+          resetHeroTimer();
+        }
+      }, { passive: true });
+    }
     renderHero(0);
     resetHeroTimer();
   }
@@ -271,10 +346,15 @@
   /* ==================== 6. SHOP THE PACK — ZERO-BUG FILTERABLE GRID ==================== */
   let currentFilter = "All";
   let currentQuery = "";
+  let currentSort = "featured";
 
   function getFilteredProducts() {
-    return DATA.SHOP_ALL.filter((p) => {
-      const matchCat = currentFilter === "All" || p.category === currentFilter;
+    const list = DATA.SHOP_ALL.filter((p) => {
+      const matchCat = currentFilter === "All"
+        ? true
+        : currentFilter === "Saved"
+          ? favIds.includes(p.id)
+          : p.category === currentFilter;
       const q = currentQuery.trim().toLowerCase();
       const matchQ =
         !q ||
@@ -284,6 +364,9 @@
         p.category.toLowerCase().includes(q);
       return matchCat && matchQ;
     });
+    if (currentSort === "price-asc") list.sort((a, b) => (a.priceUsd ?? 99999) - (b.priceUsd ?? 99999));
+    else if (currentSort === "price-desc") list.sort((a, b) => (b.priceUsd ?? -1) - (a.priceUsd ?? -1));
+    return list;
   }
 
   function renderGrid() {
@@ -347,10 +430,49 @@
       setGridFilter(btn.dataset.filter);
     });
 
-    byId("gridSearch").addEventListener("input", (e) => {
+    const searchEl = byId("gridSearch");
+    const clearSearchEl = byId("gridSearchClear");
+    searchEl.addEventListener("input", (e) => {
       currentQuery = e.target.value || "";
+      if (clearSearchEl) clearSearchEl.hidden = !currentQuery.length;
       renderGrid();
     });
+    if (clearSearchEl) {
+      clearSearchEl.onclick = () => {
+        currentQuery = "";
+        searchEl.value = "";
+        clearSearchEl.hidden = true;
+        searchEl.focus();
+        renderGrid();
+      };
+    }
+    const sortEl = byId("gridSort");
+    if (sortEl) {
+      sortEl.addEventListener("change", (e) => {
+        currentSort = e.target.value || "featured";
+        renderGrid();
+      });
+    }
+    const recentRow = byId("recentRow");
+    if (recentRow) {
+      recentRow.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-recent-id]");
+        if (!b) return;
+        const prod = DATA.SHOP_ALL.find((x) => x.id === b.dataset.recentId) || DATA.TEES.find((x) => x.id === b.dataset.recentId) || DATA.ORBIT.find((x) => x.id === b.dataset.recentId);
+        if (prod) openFocusModal(prod);
+      });
+    }
+    const recentClear = byId("recentClearBtn");
+    if (recentClear) {
+      recentClear.onclick = () => {
+        recentItems = [];
+        writeList(RECENT_KEY, []);
+        renderRecent();
+        showToast("Đã xóa lịch sử xem gần đây");
+      };
+    }
+    syncSavedChip();
+    renderRecent();
 
     const grid = byId("productGrid");
     grid.addEventListener("click", (e) => {
@@ -392,14 +514,18 @@
 
   function openFocusModal(prod) {
     if (!prod) return;
+    lastTriggerEl = document.activeElement;
     focusProd = prod;
     focusSize = prod.sizes[Math.min(1, prod.sizes.length - 1)] || prod.sizes[0] || "M";
+    trackRecent(prod);
 
     byId("focusMetaTag").textContent = `${prod.tag || prod.category} · ${prod.subcat || "DROP"}`;
     byId("focusTitle").textContent = prod.name;
     byId("focusColor").textContent = prod.color || "Authentic USA";
     byId("focusPrice").textContent = formatMoney(prod.priceUsd);
     byId("focusImg").src = prod.img;
+    const favBtn = byId("focusFavBtn");
+    if (favBtn) favBtn.setAttribute("aria-pressed", favIds.includes(prod.id) ? "true" : "false");
 
     const tabsWrap = byId("focusViewTabs");
     if (prod.imgAlt && prod.imgAlt !== prod.img) {
@@ -431,12 +557,37 @@
   }
 
   function closeFocusModal() {
-    byId("focusModal").classList.remove("open");
+    const m = byId("focusModal");
+    if (!m.classList.contains("open")) return;
+    m.classList.remove("open");
     document.body.classList.remove("modal-open");
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") lastTriggerEl.focus();
   }
 
   function initFocusModal() {
     byId("focusCloseBtn").onclick = closeFocusModal;
+    const favBtn = byId("focusFavBtn");
+    if (favBtn) favBtn.onclick = () => focusProd && toggleFav(focusProd.id);
+    const askAiBtn = byId("focusAskAiBtn");
+    if (askAiBtn) {
+      askAiBtn.onclick = () => {
+        const name = focusProd ? focusProd.name : "mẫu DarcSport này";
+        closeFocusModal();
+        if (window.DarcSportAI && typeof window.DarcSportAI.openWithQuery === "function") {
+          window.DarcSportAI.openWithQuery(`Tư vấn size cho ${name}: 1m72 68kg`);
+        }
+      };
+    }
+    const runwayBtn = byId("focusRunwayBtn");
+    if (runwayBtn) {
+      runwayBtn.onclick = () => {
+        const p = focusProd;
+        closeFocusModal();
+        if (p && window.DarcSportRunway && typeof window.DarcSportRunway.openForProduct === "function") {
+          window.DarcSportRunway.openForProduct(p);
+        }
+      };
+    }
     byId("focusModal").addEventListener("click", (e) => {
       if (e.target === byId("focusModal")) closeFocusModal();
     });
@@ -504,6 +655,8 @@
     }
     saveCart();
     renderCart();
+    const badge = byId("bagN");
+    if (badge) { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
     if (!silent) showToast(`Đã thêm "${prod.name}" (Size ${size}) vào giỏ.`);
   }
 
@@ -567,15 +720,19 @@
   }
 
   function openCart() {
+    lastTriggerEl = document.activeElement;
     byId("cartBg").classList.add("open");
     byId("cartDrawer").classList.add("open");
     document.body.classList.add("modal-open");
   }
 
   function closeCart() {
+    const d = byId("cartDrawer");
+    if (!d.classList.contains("open")) return;
     byId("cartBg").classList.remove("open");
-    byId("cartDrawer").classList.remove("open");
+    d.classList.remove("open");
     document.body.classList.remove("modal-open");
+    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") lastTriggerEl.focus();
   }
 
   function initCart() {
@@ -649,6 +806,28 @@
       showToast("Đã copy đơn. Đang mở Instagram @your.darcsport...");
       window.open("https://instagram.com/your.darcsport", "_blank", "noopener,noreferrer");
     };
+
+    let clearArmed = false;
+    let clearTimer = null;
+    const clearBtn = byId("cartClearBtn");
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        if (!cart.length) { showToast("Giỏ hàng đang trống."); return; }
+        if (!clearArmed) {
+          clearArmed = true;
+          clearBtn.textContent = "Bấm lần nữa để xác nhận xóa";
+          clearTimer = setTimeout(() => { clearArmed = false; clearBtn.textContent = "Xóa toàn bộ giỏ hàng"; }, 3000);
+          return;
+        }
+        clearTimeout(clearTimer);
+        clearArmed = false;
+        clearBtn.textContent = "Xóa toàn bộ giỏ hàng";
+        cart = [];
+        saveCart();
+        renderCart();
+        showToast("Đã xóa toàn bộ giỏ hàng");
+      };
+    }
   }
 
   /* ==================== 9. MOBILE NAV DRAWER ==================== */
@@ -702,6 +881,17 @@
       };
     }
   }
+
+  /* ==================== PUBLIC BRIDGE ==================== */
+  window.DarcSportShop = {
+    addItemToCart,
+    openCart,
+    openFocusModal,
+    closeFocusModal,
+    setGridFilter,
+    formatMoney,
+    showToast
+  };
 
   /* ==================== BOOT ==================== */
   initHero();

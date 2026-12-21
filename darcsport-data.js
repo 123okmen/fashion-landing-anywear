@@ -211,6 +211,7 @@ window.DARCSPORT_DATA = (() => {
   ];
 
   const STORIES = [
+    { label: "Live Runway", img: "./assets/runway/cat_she_poster.jpg", target: "#live-runway", filter: null },
     { label: "Tees", img: imgUrl("img/tees/p0.jpg"), target: "#rail", filter: null },
     { label: "Anime", img: imgUrl("img/tees/p1.jpg"), target: "#rail", filter: null },
     { label: "She", img: SHE[0].img, target: "#she", filter: "She" },
@@ -222,6 +223,105 @@ window.DARCSPORT_DATA = (() => {
 
   const SHOP_ALL = [...SHE, ...TEES.slice(0, 12), ...ORBIT];
 
+  const RUNWAY_SHOWCASE = [
+    {
+      id: "rw-men",
+      code: "01",
+      catKey: "Men",
+      catLabel: "Men Tees",
+      badge: "MEN · HEAVYWEIGHT TEE",
+      title: "Graphic Tee No. 08 — Sand",
+      subtitle: "Darc Sport × Civilregime Wolves Rose · Back Print Showcase",
+      productId: "tee-8",
+      lookId: null,
+      fabricNote: "Heavyweight Combed Cotton · Boxy Drop Shoulder",
+      fitNote: "Oversized Fit · Chọn đúng size để mặc rộng chuẩn Wolves",
+      modelSpec: "Nam 1m86 · Mặc size L · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/cat_men.mp4",
+      posterUrl: "./assets/runway/cat_men_poster.jpg",
+      refImg: TEES[7].img,
+      items: [TEES[7]]
+    },
+    {
+      id: "rw-she",
+      code: "02",
+      catKey: "She",
+      catLabel: "She Streetwear",
+      badge: "SHE · RACING JERSEY",
+      title: "She Mori MMXV Cropped Jersey",
+      subtitle: "Vintage Plum / White · Perforated Mesh & Raglan Stripes",
+      productId: "she-2",
+      lookId: null,
+      fabricNote: "Perforated Breathable Mesh · Ribbed Crew Collar",
+      fitNote: "Cropped Athletic Fit · Phối cùng quần ống suông hoặc legging",
+      modelSpec: "Nữ 1m77 · Mặc size S · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/cat_she.mp4",
+      posterUrl: "./assets/runway/cat_she_poster.jpg",
+      refImg: SHE[1].img,
+      items: [SHE[1]]
+    },
+    {
+      id: "rw-look",
+      code: "03",
+      catKey: "She",
+      catLabel: "Full Look",
+      badge: "SHE LOOK · DARC KOI",
+      title: "Darc Koi Denim Set (2 Pieces)",
+      subtitle: "Sakura Forever Denim Bomber + Wide Leg Carpenter Denim",
+      productId: null,
+      lookId: "look-2",
+      fabricNote: "Light Wash Heavy Denim · In Koi Nhật & Dây Xích Bạc",
+      fitNote: "Boxy Bomber + Ống Rộng Carpenter · Phối full set sẵn sàng",
+      modelSpec: "Nữ 1m78 · Mặc size S · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/cat_outerwear.mp4",
+      posterUrl: "./assets/runway/cat_outerwear_poster.jpg",
+      refImg: LOOKS[1].modelImg,
+      items: LOOKS[1].items.map((it) => ({
+        ...it,
+        fullName: `${it.name} | ${it.color}`,
+        category: "She",
+        tag: "SHE",
+        imgAlt: it.img
+      }))
+    },
+    {
+      id: "rw-footwear",
+      code: "04",
+      catKey: "Footwear",
+      catLabel: "Footwear",
+      badge: "FOOTWEAR · LIMITED",
+      title: "Sueded Walk 1-DIOS High Top",
+      subtitle: "Wolves Forever · Black Suede / Gold Top Eyelet / White Sole",
+      productId: "orbit-1",
+      lookId: null,
+      fabricNote: "Matte Black Suede Canvas · Đế Cao Su Vulcanized Dày",
+      fitNote: "True To Size · Mũi cao su trắng, khuy vàng & logo Sói gót",
+      modelSpec: "Nam 1m85 · Cận góc thấp trên sàn phản chiếu",
+      videoUrl: "./assets/runway/cat_footwear.mp4",
+      posterUrl: "./assets/runway/cat_footwear_poster.jpg",
+      refImg: ORBIT[0].img,
+      items: [ORBIT[0]]
+    },
+    {
+      id: "rw-headwear",
+      code: "05",
+      catKey: "Headwear",
+      catLabel: "Headwear",
+      badge: "HEADWEAR · 5-PANEL CAP",
+      title: "Wolves Cursive Nylon 5 Panel",
+      subtitle: "Black Nylon · White Cursive Embroidery & Side Wolf Emblem",
+      productId: "orbit-2",
+      lookId: null,
+      fabricNote: "Lightweight Matte Nylon · Thêu nổi Wolves Cursive trắng",
+      fitNote: "One Size (O/S) · Khóa sau tùy chỉnh gọn đầu",
+      modelSpec: "Nam 1m84 · Khung trung cảnh tôn form nón",
+      videoUrl: "./assets/runway/cat_headwear.mp4",
+      posterUrl: "./assets/runway/cat_headwear_poster.jpg",
+      refImg: ORBIT[1].img,
+      items: [ORBIT[1]]
+    }
+  ];
+
   return {
     RATE,
     HERO,
@@ -230,6 +330,7 @@ window.DARCSPORT_DATA = (() => {
     SHE,
     ORBIT,
     LOOKS,
-    SHOP_ALL
+    SHOP_ALL,
+    RUNWAY_SHOWCASE
   };
 })();
