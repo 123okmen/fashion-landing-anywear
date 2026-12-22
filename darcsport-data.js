@@ -159,6 +159,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-1",
       name: "Lauren",
       modelImg: imgUrl("img/looks/0.webp"),
+      runwayVideo: "./assets/runway/look_1_lauren.mp4",
+      runwayPoster: "./assets/runway/look_1_lauren_poster.jpg",
       items: [
         { id: "lk-1a", name: "Wolf Lauren Side Lace Cami", color: "Black", priceUsd: 55, img: shopUrl("files/9TEESSHE-HxBcopy.jpg", 360), subcat: "Cami", sizes: SZ_SHE, pin: [54.2, 36.1] },
         { id: "lk-1b", name: "Wolves Chopper Wide Leg Carpenter Pant", color: "Warrior In Cream", priceUsd: 100, img: shopUrl("files/11BOTTOMSSHE-HxBcopy.jpg", 360), subcat: "Pants", sizes: SZ_SHE, pin: [51.7, 70.6] }
@@ -168,6 +170,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-2",
       name: "Darc Koi",
       modelImg: imgUrl("img/looks/1.webp"),
+      runwayVideo: "./assets/runway/cat_outerwear.mp4",
+      runwayPoster: "./assets/runway/cat_outerwear_poster.jpg",
       items: [
         { id: "lk-2a", name: "Sakura Forever Denim Bomber", color: "Light Wash", priceUsd: 150, img: shopUrl("files/9OUTERWEAR-BUSHIDOcopy_8c9177db-b9c1-4648-8f6a-240d7e267854.jpg", 360), subcat: "Jacket", sizes: SZ_SHE, pin: [51.3, 32.5] },
         { id: "lk-2b", name: "Darc Koi Wide Leg Carpenter Denim", color: "Light Wash", priceUsd: 125, img: shopUrl("files/19BOTTOMSSHE-BUSHIDOcopy_25e0f805-0b72-429c-9a18-b3ea39093755.jpg", 360), subcat: "Denim", sizes: SZ_SHE, pin: [45.0, 70.7] }
@@ -177,6 +181,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-3",
       name: "Everson",
       modelImg: imgUrl("img/looks/2.webp"),
+      runwayVideo: "./assets/runway/look_3_everson.mp4",
+      runwayPoster: "./assets/runway/look_3_everson_poster.jpg",
       items: [
         { id: "lk-3a", name: "Hannah Everson Seamless Tank", color: "Cool Shadow", priceUsd: 40, img: shopUrl("files/1G1A4266.jpg", 360), subcat: "Tank", sizes: SZ_SHE, pin: [53.7, 33.4] },
         { id: "lk-3b", name: "\"Everson Seamless\" Leggings", color: "Cool Shadow", priceUsd: 55, img: shopUrl("files/1G1A4240.jpg", 360), subcat: "Leggings", sizes: SZ_SHE, pin: [61.2, 69.3] }
@@ -186,6 +192,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-4",
       name: "Forever",
       modelImg: imgUrl("img/looks/3.webp"),
+      runwayVideo: "./assets/runway/look_4_forever.mp4",
+      runwayPoster: "./assets/runway/look_4_forever_poster.jpg",
       items: [
         { id: "lk-4a", name: "Now and Forever \"Baby\" Tee", color: "Black", priceUsd: 38, img: shopUrl("files/AAA02256.jpg", 360), subcat: "Tee", sizes: SZ_SHE, pin: [45.3, 32.4] }
       ]
@@ -194,6 +202,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-5",
       name: "Sakura",
       modelImg: imgUrl("img/looks/4.webp"),
+      runwayVideo: "./assets/runway/look_5_sakura.mp4",
+      runwayPoster: "./assets/runway/look_5_sakura_poster.jpg",
       items: [
         { id: "lk-5a", name: "Sakura Forever She Oversized Soccer Jersey", color: "Cherry Blossom", priceUsd: 60, img: shopUrl("files/9JERSEYS-SAKURAcopy.jpg", 360), subcat: "Jersey", sizes: SZ_SHE, pin: [51.7, 29.8] },
         { id: "lk-5b", name: "She Pearls Yara Pleated Sweat Pants", color: "Black", priceUsd: 65, img: shopUrl("files/13BOTTOMSSHE-SAKURAcopy.jpg", 360), subcat: "Pants", sizes: SZ_SHE, pin: [53.2, 71.1] }
@@ -203,6 +213,8 @@ window.DARCSPORT_DATA = (() => {
       id: "look-6",
       name: "All of Us",
       modelImg: imgUrl("img/looks/5.webp"),
+      runwayVideo: "./assets/runway/look_6_allofus.mp4",
+      runwayPoster: "./assets/runway/look_6_allofus_poster.jpg",
       items: [
         { id: "lk-6a", name: "Stud Pyramid She Everson Mockneck Sweater", color: "Blush Pink", priceUsd: 60, img: shopUrl("files/7OUTERWEAR-ALLOFUScopy.jpg", 360), subcat: "Sweater", sizes: SZ_SHE, pin: [47.8, 31.2] },
         { id: "lk-6b", name: "Wolves Heritage Lightweight Lounger Sweat Pants", color: "All Of Us Camo", priceUsd: 65, img: shopUrl("files/7BOTTOMSSHE-ALLOFUScopy.jpg", 360), subcat: "Pants", sizes: SZ_SHE, pin: [53.7, 70.5] }
@@ -223,9 +235,19 @@ window.DARCSPORT_DATA = (() => {
 
   const SHOP_ALL = [...SHE, ...TEES.slice(0, 12), ...ORBIT];
 
+  const wrapLookItems = (lk) =>
+    lk.items.map((it) => ({
+      ...it,
+      fullName: `${it.name} | ${it.color}`,
+      category: "She",
+      tag: "SHE",
+      imgAlt: it.img
+    }));
+
   const RUNWAY_SHOWCASE = [
+    // --- MEN ---
     {
-      id: "rw-men",
+      id: "rw-men-08",
       code: "01",
       catKey: "Men",
       catLabel: "Men Tees",
@@ -235,25 +257,26 @@ window.DARCSPORT_DATA = (() => {
       productId: "tee-8",
       lookId: null,
       fabricNote: "Heavyweight Combed Cotton · Boxy Drop Shoulder",
-      fitNote: "Oversized Fit · Chọn đúng size để mặc rộng chuẩn Wolves",
-      modelSpec: "Nam 1m86 · Mặc size L · Sàn Obsidian Runway",
+      fitNote: "Oversized Fit · Khóa chuẩn chữ lưng Civilregime / WOLVES / Rose",
+      modelSpec: "Nam 1m86 · Mặc size L · Góc thẳng lưng chuẩn nét",
       videoUrl: "./assets/runway/cat_men.mp4",
       posterUrl: "./assets/runway/cat_men_poster.jpg",
       refImg: TEES[7].img,
       items: [TEES[7]]
     },
+    // --- SHE ---
     {
-      id: "rw-she",
+      id: "rw-she-02",
       code: "02",
       catKey: "She",
-      catLabel: "She Streetwear",
+      catLabel: "She Jersey",
       badge: "SHE · RACING JERSEY",
       title: "She Mori MMXV Cropped Jersey",
       subtitle: "Vintage Plum / White · Perforated Mesh & Raglan Stripes",
       productId: "she-2",
       lookId: null,
       fabricNote: "Perforated Breathable Mesh · Ribbed Crew Collar",
-      fitNote: "Cropped Athletic Fit · Phối cùng quần ống suông hoặc legging",
+      fitNote: "Cropped Athletic Fit · Chính xác logo sói & MMXV NFGU",
       modelSpec: "Nữ 1m77 · Mặc size S · Sàn Obsidian Runway",
       videoUrl: "./assets/runway/cat_she.mp4",
       posterUrl: "./assets/runway/cat_she_poster.jpg",
@@ -261,66 +284,273 @@ window.DARCSPORT_DATA = (() => {
       items: [SHE[1]]
     },
     {
-      id: "rw-look",
+      id: "rw-she-04",
       code: "03",
       catKey: "She",
-      catLabel: "Full Look",
-      badge: "SHE LOOK · DARC KOI",
-      title: "Darc Koi Denim Set (2 Pieces)",
-      subtitle: "Sakura Forever Denim Bomber + Wide Leg Carpenter Denim",
+      catLabel: "She Hoodie",
+      badge: "SHE · CROPPED HOODIE",
+      title: "Vintage Wyoming Cropped Hoodie",
+      subtitle: "Black / Orange Lightning · WOLVES FOREVER Gothic Graphic",
+      productId: "she-4",
+      lookId: null,
+      fabricNote: "Heavyweight Brushed Fleece · In tia chớp cam & badge Wolves Club",
+      fitNote: "Cropped Boxy Hoodie · Đúng bố cục hình in ngực gốc",
+      modelSpec: "Nữ 1m77 · Mặc size S · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/she_hoodie.mp4",
+      posterUrl: "./assets/runway/she_hoodie_poster.jpg",
+      refImg: SHE[3].img,
+      items: [SHE[3]]
+    },
+    // --- ALL 6 SHE LOOKS ---
+    {
+      id: "rw-look-01",
+      code: "04",
+      catKey: "Looks",
+      catLabel: "Look 01 Lauren",
+      badge: "SHE LOOK 01 · LAUREN",
+      title: "Lauren Cami & Cream Carpenter",
+      subtitle: "Wolf Lauren Side Lace Cami + Wide Leg Carpenter Pant",
+      productId: null,
+      lookId: "look-1",
+      fabricNote: "Thin-Strap Cotton Cami · Quần Cream thêu WOLVES túi sau",
+      fitNote: "Rear Runway View · Chuẩn phom dây mảnh & quai búa carpenter",
+      modelSpec: "Nữ 1m77 · Góc lưng catwalk · Sàn Obsidian",
+      videoUrl: "./assets/runway/look_1_lauren.mp4",
+      posterUrl: "./assets/runway/look_1_lauren_poster.jpg",
+      refImg: LOOKS[0].modelImg,
+      items: wrapLookItems(LOOKS[0])
+    },
+    {
+      id: "rw-look-02",
+      code: "05",
+      catKey: "Looks",
+      catLabel: "Look 02 Darc Koi",
+      badge: "SHE LOOK 02 · DARC KOI",
+      title: "Darc Koi Zip Bomber & Denim Set",
+      subtitle: "Sakura Forever Zip-Up Denim Bomber + Koi Carpenter Denim",
       productId: null,
       lookId: "look-2",
-      fabricNote: "Light Wash Heavy Denim · In Koi Nhật & Dây Xích Bạc",
-      fitNote: "Boxy Bomber + Ống Rộng Carpenter · Phối full set sẵn sàng",
+      fabricNote: "Light Wash Denim · Khóa kéo bạc (0 nút), thêu Sói & WOLVES ngực",
+      fitNote: "Khóa chuẩn flatlay áo bomber + in cá Koi Nhật & dây xích bạc",
       modelSpec: "Nữ 1m78 · Mặc size S · Sàn Obsidian Runway",
       videoUrl: "./assets/runway/cat_outerwear.mp4",
       posterUrl: "./assets/runway/cat_outerwear_poster.jpg",
       refImg: LOOKS[1].modelImg,
-      items: LOOKS[1].items.map((it) => ({
-        ...it,
-        fullName: `${it.name} | ${it.color}`,
-        category: "She",
-        tag: "SHE",
-        imgAlt: it.img
-      }))
+      items: wrapLookItems(LOOKS[1])
     },
     {
-      id: "rw-footwear",
-      code: "04",
+      id: "rw-look-03",
+      code: "06",
+      catKey: "Looks",
+      catLabel: "Look 03 Everson",
+      badge: "SHE LOOK 03 · EVERSON",
+      title: "Everson Seamless Cool Shadow Set",
+      subtitle: "Hannah Everson Seamless Tank + High-Waisted Leggings",
+      productId: null,
+      lookId: "look-3",
+      fabricNote: "Seamless Stretch Knit · Tông xanh khói Cool Shadow & logo Sói",
+      fitNote: "Body Sculpt Fit · Tất cổ cao trắng & sneaker cổ cao",
+      modelSpec: "Nữ 1m76 · Mặc size S · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/look_3_everson.mp4",
+      posterUrl: "./assets/runway/look_3_everson_poster.jpg",
+      refImg: LOOKS[2].modelImg,
+      items: wrapLookItems(LOOKS[2])
+    },
+    {
+      id: "rw-look-04",
+      code: "07",
+      catKey: "Looks",
+      catLabel: "Look 04 Forever",
+      badge: "SHE LOOK 04 · FOREVER",
+      title: "Now & Forever Baby Tee Fit",
+      subtitle: "Black Baby Tee (Back Wolf Emblem) + Woodland Camo Cargo",
+      productId: null,
+      lookId: "look-4",
+      fabricNote: "Fitted Soft Cotton · Thêu đầu Sói trắng sau gáy",
+      fitNote: "Rear Runway View · Phối quần cargo camo rừng & dây bi bạc",
+      modelSpec: "Nữ 1m77 · Góc lưng catwalk · Sàn Obsidian",
+      videoUrl: "./assets/runway/look_4_forever.mp4",
+      posterUrl: "./assets/runway/look_4_forever_poster.jpg",
+      refImg: LOOKS[3].modelImg,
+      items: wrapLookItems(LOOKS[3])
+    },
+    {
+      id: "rw-look-05",
+      code: "08",
+      catKey: "Looks",
+      catLabel: "Look 05 Sakura",
+      badge: "SHE LOOK 05 · SAKURA",
+      title: "Sakura Soccer Jersey & Pearl Pants",
+      subtitle: "Cherry Blossom Oversized Jersey + Pearls Pleated Sweat Pants",
+      productId: null,
+      lookId: "look-5",
+      fabricNote: "Satin Mesh Cherry Blossom · Quần đen đính hạt ngọc trai dọc hông",
+      fitNote: "Oversized Streetwear · Đúng cổ V đỏ trắng & ấn triện Nhật",
+      modelSpec: "Nữ 1m78 · Kính mát chữ nhật · Sàn Obsidian",
+      videoUrl: "./assets/runway/look_5_sakura.mp4",
+      posterUrl: "./assets/runway/look_5_sakura_poster.jpg",
+      refImg: LOOKS[4].modelImg,
+      items: wrapLookItems(LOOKS[4])
+    },
+    {
+      id: "rw-look-06",
+      code: "09",
+      catKey: "Looks",
+      catLabel: "Look 06 All of Us",
+      badge: "SHE LOOK 06 · ALL OF US",
+      title: "Stud Pyramid Mockneck & Floral Set",
+      subtitle: "Blush Pink Quarter-Zip Sweater + All Of Us Camo Sweat Pants",
+      productId: null,
+      lookId: "look-6",
+      fabricNote: "Heavyweight Fleece · Cổ kéo bạc, đinh tán chữ gothic & quần hoa",
+      fitNote: "Relaxed Lounge Fit · Chuẩn màu hồng phấn & họa tiết quần gốc",
+      modelSpec: "Nữ 1m76 · Tóc búi đôi · Sàn Obsidian Runway",
+      videoUrl: "./assets/runway/look_6_allofus.mp4",
+      posterUrl: "./assets/runway/look_6_allofus_poster.jpg",
+      refImg: LOOKS[5].modelImg,
+      items: wrapLookItems(LOOKS[5])
+    },
+    // --- ALL 4 FOOTWEAR ---
+    {
+      id: "rw-foot-01",
+      code: "10",
       catKey: "Footwear",
-      catLabel: "Footwear",
-      badge: "FOOTWEAR · LIMITED",
-      title: "Sueded Walk 1-DIOS High Top",
-      subtitle: "Wolves Forever · Black Suede / Gold Top Eyelet / White Sole",
+      catLabel: "1-DIOS Black",
+      badge: "FOOTWEAR 01 · HIGH TOP",
+      title: "Sueded Walk 1-DIOS — Black",
+      subtitle: "Black Suede / Single Gold Top Eyelet / White Wolf Ankle Logo",
       productId: "orbit-1",
       lookId: null,
-      fabricNote: "Matte Black Suede Canvas · Đế Cao Su Vulcanized Dày",
-      fitNote: "True To Size · Mũi cao su trắng, khuy vàng & logo Sói gót",
-      modelSpec: "Nam 1m85 · Cận góc thấp trên sàn phản chiếu",
+      fabricNote: "Matte Black Suede Canvas · Mũi & đế cao su trắng Vulcanized",
+      fitNote: "Góc thấp chéo 35° thấy rõ khuy vàng & logo đầu sói hông mắt cá",
+      modelSpec: "Nam 1m85 · Cận hông giày 3/4 · Sàn Obsidian",
       videoUrl: "./assets/runway/cat_footwear.mp4",
       posterUrl: "./assets/runway/cat_footwear_poster.jpg",
       refImg: ORBIT[0].img,
       items: [ORBIT[0]]
     },
     {
-      id: "rw-headwear",
-      code: "05",
+      id: "rw-foot-02",
+      code: "11",
+      catKey: "Footwear",
+      catLabel: "Venice High Top",
+      badge: "FOOTWEAR 02 · LUXURY",
+      title: "Venice High Top — Black/Cream",
+      subtitle: "Tall Nubuck Shaft / Sawtooth Shark Sole / Tonal Wolf Deboss",
+      productId: "orbit-3",
+      lookId: null,
+      fabricNote: "Black Nubuck Leather-Suede · Đế răng cưa Cream Sawtooth",
+      fitNote: "Lưỡi gà cao đặc trưng & logo đầu sói dập chìm hông gót",
+      modelSpec: "Nam 1m86 · Cận hông giày 3/4 · Sàn Obsidian",
+      videoUrl: "./assets/runway/foot_venice.mp4",
+      posterUrl: "./assets/runway/foot_venice_poster.jpg",
+      refImg: ORBIT[2].img,
+      items: [ORBIT[2]]
+    },
+    {
+      id: "rw-foot-03",
+      code: "12",
+      catKey: "Footwear",
+      catLabel: "1-DIOS White",
+      badge: "FOOTWEAR 03 · HIGH TOP",
+      title: "Sueded Walk 1-DIOS — White",
+      subtitle: "Optical White / Single Gold Top Eyelet / Black Wolf Ankle Logo",
+      productId: "orbit-4",
+      lookId: null,
+      fabricNote: "White Suede Canvas · Đế cao su Vulcanized trắng & khuy vàng",
+      fitNote: "Góc thấp chéo 35° lộ rõ logo đầu sói đen thêu hông mắt cá",
+      modelSpec: "Nam 1m85 · Cận hông giày 3/4 · Sàn Obsidian",
+      videoUrl: "./assets/runway/foot_1dios_white.mp4",
+      posterUrl: "./assets/runway/foot_1dios_white_poster.jpg",
+      refImg: ORBIT[3].img,
+      items: [ORBIT[3]]
+    },
+    {
+      id: "rw-foot-04",
+      code: "13",
+      catKey: "Footwear",
+      catLabel: "Von Wolf Boots",
+      badge: "FOOTWEAR 04 · BOOTS",
+      title: "Von Wolf Boots — Brown/Tan",
+      subtitle: "Espresso Suede / Tan Leather Collar / Crimson Red Hiking Laces",
+      productId: "orbit-6",
+      lookId: null,
+      fabricNote: "Brown Roughout Suede + Gót da bò + Cổ đệm da kem 2 tầng",
+      fitNote: "Dây tròn đỏ thẫm qua khoen D kim loại & đế gai đen",
+      modelSpec: "Nam 1m86 · Cận hông boots 3/4 · Sàn Obsidian",
+      videoUrl: "./assets/runway/foot_vonwolf.mp4",
+      posterUrl: "./assets/runway/foot_vonwolf_poster.jpg",
+      refImg: ORBIT[5].img,
+      items: [ORBIT[5]]
+    },
+    // --- ALL 3 HEADWEAR ---
+    {
+      id: "rw-head-01",
+      code: "14",
       catKey: "Headwear",
-      catLabel: "Headwear",
-      badge: "HEADWEAR · 5-PANEL CAP",
+      catLabel: "Nylon 5 Panel",
+      badge: "HEADWEAR 01 · 5-PANEL",
       title: "Wolves Cursive Nylon 5 Panel",
-      subtitle: "Black Nylon · White Cursive Embroidery & Side Wolf Emblem",
+      subtitle: "Matte Black Nylon · White Cursive Embroidery · Streetwear Styling",
       productId: "orbit-2",
       lookId: null,
-      fabricNote: "Lightweight Matte Nylon · Thêu nổi Wolves Cursive trắng",
-      fitNote: "One Size (O/S) · Khóa sau tùy chỉnh gọn đầu",
-      modelSpec: "Nam 1m84 · Khung trung cảnh tôn form nón",
+      fabricNote: "Matte Black Nylon · Thêu chữ ký Wolves trắng nổi trước mặt",
+      fitNote: "Phối áo thun Oversized + zip hoodie (chuẩn chất Wolves)",
+      modelSpec: "Nam 1m84 · Khung trung cảnh tĩnh tôn form nón",
       videoUrl: "./assets/runway/cat_headwear.mp4",
       posterUrl: "./assets/runway/cat_headwear_poster.jpg",
       refImg: ORBIT[1].img,
       items: [ORBIT[1]]
+    },
+    {
+      id: "rw-head-02",
+      code: "15",
+      catKey: "Headwear",
+      catLabel: "Loyalty Trucker",
+      badge: "HEADWEAR 02 · TRUCKER",
+      title: "Loyalty Trucker Hat — Black",
+      subtitle: "Foam Crown · Braided Rope Trim · White Arched WOLVES Embroidery",
+      productId: "orbit-5",
+      lookId: null,
+      fabricNote: "Black Foam + Lưới thoáng khí · Dây thừng mảnh viền lưỡi trai",
+      fitNote: "Thêu chữ vòm trắng WOLVES sắc nét đúng ảnh gốc shop",
+      modelSpec: "Nam 1m85 · Streetwear hoodie mở khóa · Sàn Obsidian",
+      videoUrl: "./assets/runway/head_trucker.mp4",
+      posterUrl: "./assets/runway/head_trucker_poster.jpg",
+      refImg: ORBIT[4].img,
+      items: [ORBIT[4]]
+    },
+    {
+      id: "rw-head-03",
+      code: "16",
+      catKey: "Headwear",
+      catLabel: "Dad Hat Pink",
+      badge: "HEADWEAR 03 · DAD HAT",
+      title: "Forged From Iron Dad Hat V2",
+      subtitle: "Cloud Pink Cotton · Tone-on-Tone Gothic 'Wolves Forever' Stitch",
+      productId: "orbit-7",
+      lookId: null,
+      fabricNote: "Unstructured Cloud Pink Cotton · Thêu gothic nổi trắng phấn",
+      fitNote: "One Size (O/S) · Dáng nón mềm ôm tự nhiên",
+      modelSpec: "Nữ 1m76 · Áo thun đen washed · Sàn Obsidian",
+      videoUrl: "./assets/runway/head_dadhat.mp4",
+      posterUrl: "./assets/runway/head_dadhat_poster.jpg",
+      refImg: ORBIT[6].img,
+      items: [ORBIT[6]]
     }
   ];
+
+  // Fast productId -> runway media lookup for cards, Orbit, Looks & Focus Modal
+  const RUNWAY_BY_PRODUCT = {};
+  RUNWAY_SHOWCASE.forEach((s) => {
+    const info = { showId: s.id, videoUrl: s.videoUrl, posterUrl: s.posterUrl, title: s.title };
+    if (s.productId) RUNWAY_BY_PRODUCT[s.productId] = info;
+    if (Array.isArray(s.items)) {
+      s.items.forEach((it) => {
+        if (it && it.id) RUNWAY_BY_PRODUCT[it.id] = info;
+      });
+    }
+  });
 
   return {
     RATE,
@@ -331,6 +561,7 @@ window.DARCSPORT_DATA = (() => {
     ORBIT,
     LOOKS,
     SHOP_ALL,
-    RUNWAY_SHOWCASE
+    RUNWAY_SHOWCASE,
+    RUNWAY_BY_PRODUCT
   };
 })();

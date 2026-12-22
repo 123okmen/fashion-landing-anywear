@@ -1,6 +1,6 @@
 /* =====================================================================
-   DARCSPORT VN — WOLVES LIVE RUNWAY (REAL-MODEL SHOWCASE + AI TRY-ON)
-   Pre-generated Veo 3.1 category shows (0ms load) + Cross-Origin AI Fit
+   DARCSPORT VN — WOLVES LIVE RUNWAY V2 (16 VERIFIED REAL-MODEL SHOWS)
+   Category Chips + Thumbnail Reel + Instant 0ms Veo 3.1 + Live AI Fit
    ===================================================================== */
 (() => {
   "use strict";
@@ -31,6 +31,7 @@
   };
 
   let curIdx = 0;
+  let activeCatFilter = "All";
   let selectedSize = "";
   let showPip = true;
   let isCustomMode = false;
@@ -39,7 +40,6 @@
   let customDna = null;
   let customVideoUrl = "";
   let pollTimer = null;
-  let isPlayingCustomVideo = false;
   let sectionVisible = true;
 
   const videoEl = byId("rwVideo");
@@ -76,16 +76,52 @@
       : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
   }
 
+  function catCounts() {
+    const c = { All: SHOWS.length, Men: 0, She: 0, Looks: 0, Footwear: 0, Headwear: 0 };
+    SHOWS.forEach((s) => { if (c[s.catKey] != null) c[s.catKey] += 1; });
+    return c;
+  }
+
   function renderTabs() {
     const wrap = byId("rwTabs");
     if (!wrap) return;
-    wrap.innerHTML = SHOWS.map(
-      (s, i) => `
-      <button type="button" role="tab" aria-selected="${i === curIdx && !isCustomMode ? "true" : "false"}" class="rw-tab ${i === curIdx && !isCustomMode ? "active" : ""}" data-rw-idx="${i}">
-        <span class="rw-tab-code">${esc(s.code)}</span>
-        <span class="rw-tab-label">${esc(s.catLabel)}</span>
+    const counts = catCounts();
+    const cats = [
+      ["All", `Tất cả (${counts.All})`],
+      ["Men", `Men (${counts.Men})`],
+      ["She", `She (${counts.She})`],
+      ["Looks", `She Looks (${counts.Looks})`],
+      ["Footwear", `Footwear (${counts.Footwear})`],
+      ["Headwear", `Headwear (${counts.Headwear})`]
+    ];
+    wrap.innerHTML = cats
+      .map(
+        ([k, lbl]) =>
+          `<button type="button" role="tab" aria-selected="${activeCatFilter === k ? "true" : "false"}" class="rw-tab ${activeCatFilter === k ? "active" : ""}" data-rw-cat="${esc(k)}">${esc(lbl)}</button>`
+      )
+      .join("");
+  }
+
+  function renderReel() {
+    const reel = byId("rwReel");
+    if (!reel) return;
+    const list = SHOWS.map((s, i) => ({ s, i })).filter(({ s }) => activeCatFilter === "All" || s.catKey === activeCatFilter);
+    reel.innerHTML = list
+      .map(
+        ({ s, i }) => `
+      <button type="button" class="rw-reel-card ${i === curIdx && !isCustomMode ? "active" : ""}" data-rw-idx="${i}" title="${esc(s.title)}">
+        <div class="rw-reel-thumb">
+          <img src="${esc(s.posterUrl)}" alt="${esc(s.title)}" width="84" height="149" loading="lazy" decoding="async" />
+          <span class="rw-reel-code mono">${esc(s.code)}</span>
+        </div>
+        <span class="rw-reel-name">${esc(s.catLabel)}</span>
       </button>`
-    ).join("");
+      )
+      .join("");
+    const act = reel.querySelector(".rw-reel-card.active");
+    if (act && typeof act.scrollIntoView === "function") {
+      act.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+    }
   }
 
   function renderSizePicker(items) {
@@ -114,9 +150,10 @@
     const totalUsd = items.reduce((sum, it) => sum + (it.priceUsd || 0), 0);
     const hasPrice = items.some((it) => it.priceUsd != null);
     const isBundle = items.length > 1;
+    const totalCountStr = String(SHOWS.length).padStart(2, "0");
 
     byId("rwBadge").textContent = show.badge;
-    byId("rwCounter").textContent = isCustomMode ? "AI LIVE" : `${show.code} / 0${SHOWS.length}`;
+    byId("rwCounter").textContent = isCustomMode ? "AI LIVE" : `${show.code} / ${totalCountStr}`;
     byId("rwTitle").textContent = show.title;
     byId("rwSubtitle").textContent = show.subtitle;
     byId("rwPrice").textContent = hasPrice ? money(totalUsd) : "DM for price";
@@ -160,7 +197,7 @@
 
     const filterBtn = byId("rwFilterCatBtn");
     if (filterBtn) {
-      const cat = show.catKey || "All";
+      const cat = show.catKey === "Looks" ? "She" : (show.catKey || "All");
       filterBtn.dataset.rwFilter = cat;
       filterBtn.textContent = `Xem tất cả ${cat === "Men" ? "Men Tees" : cat} ↓`;
     }
@@ -176,12 +213,12 @@
 
   function showShow(idx, autoScrollToVideo = false) {
     isCustomMode = false;
-    isPlayingCustomVideo = false;
     curIdx = (idx + SHOWS.length) % SHOWS.length;
     const s = SHOWS[curIdx];
     selectedSize = "";
 
     renderTabs();
+    renderReel();
     renderInfoPanel(s);
 
     if (posterOverlay) {
@@ -260,8 +297,7 @@
 
   function guessCastingForProduct(prod) {
     if (!prod) return "asian_female";
-    if (prod.category === "Men") return "male_editorial";
-    if (prod.category === "Footwear" || prod.category === "Headwear") return "male_editorial";
+    if (prod.category === "Men" || prod.category === "Footwear" || prod.category === "Headwear") return "male_editorial";
     return "asian_female";
   }
 
@@ -360,8 +396,8 @@
 
       customFittedDataUrl = fdata.dataUrl;
       isCustomMode = true;
-      isPlayingCustomVideo = false;
       renderTabs();
+      renderReel();
       renderInfoPanel({
         code: "AI",
         catKey: prod.category,
@@ -434,7 +470,6 @@
         const pdata = await pr.json();
         if (pdata.status === "done" && pdata.videoUrl) {
           customVideoUrl = resolveUrl(pdata.videoUrl);
-          isPlayingCustomVideo = true;
           if (posterOverlay) posterOverlay.hidden = true;
           if (videoEl) {
             videoEl.hidden = false;
@@ -471,8 +506,11 @@
 
   function openForProduct(prod) {
     if (!prod) return;
-    const matchIdx = SHOWS.findIndex((s) => s.productId === prod.id);
+    const matchIdx = SHOWS.findIndex(
+      (s) => s.productId === prod.id || (Array.isArray(s.items) && s.items.some((it) => it.id === prod.id))
+    );
     if (matchIdx >= 0) {
+      activeCatFilter = "All";
       showShow(matchIdx, true);
       toast(`Đang chiếu show thật: ${SHOWS[matchIdx].title}`);
       return;
@@ -494,18 +532,35 @@
     customProduct = prod;
     const sec = byId("live-runway");
     if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    setStatusText(`Đã chọn "${prod.name}" — Bấm nút 1 để áp đồ lên người mẫu thật!`, "info");
+    setStatusText(`Đã chọn "${prod.name}" — Đang tự động áp đồ lên người mẫu thật...`, "info");
     runAiFit();
   }
 
   function init() {
     if (!byId("live-runway")) return;
     renderTabs();
+    renderReel();
     populateAiSelect();
 
     const tabs = byId("rwTabs");
     if (tabs) {
       tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rw-cat]");
+        if (!btn) return;
+        activeCatFilter = btn.dataset.rwCat || "All";
+        const firstIdx = SHOWS.findIndex((s) => activeCatFilter === "All" || s.catKey === activeCatFilter);
+        if (firstIdx >= 0) {
+          showShow(firstIdx);
+        } else {
+          renderTabs();
+          renderReel();
+        }
+      });
+    }
+
+    const reel = byId("rwReel");
+    if (reel) {
+      reel.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-rw-idx]");
         if (!btn) return;
         showShow(Number(btn.dataset.rwIdx));
@@ -654,7 +709,7 @@
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.12 }
       );
       obs.observe(byId("live-runway"));
     }

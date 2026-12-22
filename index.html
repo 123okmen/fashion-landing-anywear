@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pirata+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pirata+One&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="./design-tokens.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <link rel="stylesheet" href="./ag-boost.css?v=4" />
 </head>
 <body>
@@ -136,14 +136,15 @@
           <div>
             <div class="mono rw-kicker">
               <span class="rw-live-dot" aria-hidden="true"></span>
-              <span>WOLVES LIVE RUNWAY · REAL-MODEL FASHION SHOW (VEO 3.1)</span>
+              <span>WOLVES LIVE RUNWAY · 16 VERIFIED REAL-MODEL SHOWS (VEO 3.1)</span>
             </div>
             <h2 class="section-title wide">LIVE <span class="goth">Runway.</span></h2>
           </div>
-          <div class="mono rw-counter" id="rwCounter">01 / 05</div>
+          <div class="mono rw-counter" id="rwCounter">01 / 16</div>
         </div>
 
-        <div class="rw-tabs" id="rwTabs" role="tablist" aria-label="Chọn danh mục trình diễn"></div>
+        <div class="rw-tabs" id="rwTabs" role="tablist" aria-label="Lọc danh mục trình diễn"></div>
+        <div class="rw-reel" id="rwReel" aria-label="Chọn mẫu trình diễn"></div>
 
         <div class="rw-grid">
           <div class="rw-stage" id="rwStage">
@@ -281,7 +282,12 @@
 
         <div class="looks-layout">
           <div class="runway-stage" id="runwayStage">
-            <div class="runway-figure" id="runwayFigure">
+            <div class="look-mode-toggle" id="lookModeToggle" role="group" aria-label="Chế độ xem bộ phối">
+              <button type="button" class="look-mode-btn active" data-look-mode="video" aria-pressed="true">▶ Video Runway</button>
+              <button type="button" class="look-mode-btn" data-look-mode="photo" aria-pressed="false">Ảnh &amp; Hotspots</button>
+            </div>
+            <video id="lookRunwayVideo" class="look-runway-video" playsinline muted loop autoplay preload="metadata" poster="./assets/runway/look_1_lauren_poster.jpg"></video>
+            <div class="runway-figure" id="runwayFigure" hidden>
               <img id="runwayImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='600' viewBox='0 0 480 600'%3E%3Crect width='480' height='600' fill='%2316161b'/%3E%3C/svg%3E" width="480" height="600" loading="lazy" decoding="async" alt="She Look Model" />
               <div id="runwayPins"></div>
             </div>
@@ -517,6 +523,7 @@
   <div id="focusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="focusTitle">
     <div class="focus-dialog">
       <div class="focus-stage">
+        <video id="focusVideo" class="focus-main-video" playsinline muted loop autoplay preload="metadata" hidden></video>
         <img id="focusImg" class="focus-main-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='750' viewBox='0 0 600 750'%3E%3Crect width='600' height='750' fill='%23191920'/%3E%3C/svg%3E" width="600" height="750" loading="lazy" decoding="async" alt="Product Detail" />
         <div id="focusViewTabs" class="focus-view-tabs"></div>
       </div>
@@ -582,9 +589,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="darcsport-data.js?v=5" defer></script>
-  <script src="app.js?v=6" defer></script>
-  <script src="runway-showcase.js?v=1" defer></script>
+  <script src="darcsport-data.js?v=6" defer></script>
+  <script src="app.js?v=7" defer></script>
+  <script src="runway-showcase.js?v=2" defer></script>
   <script src="./ag-boost.js?v=4" defer></script>
   <script src="./ai-concierge.js?v=3" defer></script>
 </body>

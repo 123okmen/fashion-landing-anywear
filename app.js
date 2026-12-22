@@ -221,8 +221,39 @@
     byId("railNext").onclick = () => scroller.scrollBy({ left: 520, behavior: "smooth" });
   }
 
-  /* ==================== 4. SHE LOOKS RUNWAY (6 OUTFITS) ==================== */
+  /* ==================== 4. SHE LOOKS RUNWAY (6 OUTFITS — VIDEO + HOTSPOTS) ==================== */
   let lookIdx = 0;
+  let lookMode = "video";
+
+  function applyLookMode(mode) {
+    lookMode = mode === "photo" ? "photo" : "video";
+    const lk = DATA.LOOKS[lookIdx];
+    const vid = byId("lookRunwayVideo");
+    const fig = byId("runwayFigure");
+    if (vid) {
+      if (lookMode === "video" && lk && lk.runwayVideo) {
+        vid.hidden = false;
+        vid.poster = lk.runwayPoster || "";
+        if (vid.getAttribute("src") !== lk.runwayVideo) {
+          vid.src = lk.runwayVideo;
+          vid.load();
+        }
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        vid.pause();
+        vid.hidden = true;
+      }
+    }
+    if (fig) {
+      fig.hidden = lookMode === "video" && Boolean(lk && lk.runwayVideo);
+    }
+    document.querySelectorAll(".look-mode-btn").forEach((b) => {
+      const act = b.dataset.lookMode === lookMode;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
+    });
+  }
 
   function renderLook(idx) {
     lookIdx = (idx + DATA.LOOKS.length) % DATA.LOOKS.length;
@@ -232,6 +263,8 @@
     const img = byId("runwayImg");
     img.src = lk.modelImg;
     img.alt = `${lk.name} Runway Look`;
+
+    applyLookMode(lookMode);
 
     const pinsWrap = byId("runwayPins");
     pinsWrap.innerHTML = lk.items
@@ -279,6 +312,14 @@
     byId("lookPrev").onclick = () => renderLook(lookIdx - 1);
     byId("lookNext").onclick = () => renderLook(lookIdx + 1);
 
+    const modeBar = byId("lookModeToggle");
+    if (modeBar) {
+      modeBar.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-look-mode]");
+        if (b) applyLookMode(b.dataset.lookMode);
+      });
+    }
+
     byId("runwayPins").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pin]");
       if (!btn) return;
@@ -316,10 +357,12 @@
   /* ==================== 5. FOOTWEAR & HEADWEAR ORBIT SHELF ==================== */
   function initOrbit() {
     const scroller = byId("orbitScroller");
+    const rwMap = DATA.RUNWAY_BY_PRODUCT || {};
     scroller.innerHTML = DATA.ORBIT.map(
       (o, i) => `
       <button type="button" class="orbit-card" data-orbit-idx="${i}">
         <div class="orbit-img-box">
+          ${rwMap[o.id] ? `<span class="rw-card-badge mono">▶ RUNWAY</span>` : ""}
           <img src="${esc(o.img)}" alt="${esc(o.fullName)}" width="275" height="275" loading="lazy" decoding="async" />
         </div>
         <div class="orbit-body">
@@ -379,6 +422,7 @@
       return;
     }
 
+    const rwMap = DATA.RUNWAY_BY_PRODUCT || {};
     grid.innerHTML = items
       .map(
         (p) => `
@@ -386,6 +430,7 @@
         <div class="card-top">
           <div class="card-media" data-open-id="${esc(p.id)}">
             <span class="card-tag mono">${esc(p.tag)}</span>
+            ${rwMap[p.id] ? `<span class="rw-card-badge grid-pos mono">▶ RUNWAY</span>` : ""}
             <img class="img-a" src="${esc(p.img)}" alt="${esc(p.fullName)}" width="300" height="400" loading="lazy" decoding="async" />
             ${p.imgAlt && p.imgAlt !== p.img ? `<img class="img-b" src="${esc(p.imgAlt)}" alt="${esc(p.name)} flatlay" width="300" height="400" loading="lazy" decoding="async" />` : ""}
           </div>
@@ -528,13 +573,29 @@
     if (favBtn) favBtn.setAttribute("aria-pressed", favIds.includes(prod.id) ? "true" : "false");
 
     const tabsWrap = byId("focusViewTabs");
-    if (prod.imgAlt && prod.imgAlt !== prod.img) {
-      tabsWrap.innerHTML = `
-        <button type="button" class="focus-view-btn active" data-view="model">ẢNH MẪU (MODEL)</button>
-        <button type="button" class="focus-view-btn" data-view="flat">ẢNH TRẢI PHẲNG (FLATLAY)</button>
-      `;
+    const rwInfo = (DATA.RUNWAY_BY_PRODUCT || {})[prod.id] || null;
+    const focusVid = byId("focusVideo");
+    const focusImg = byId("focusImg");
+    const hasAlt = Boolean(prod.imgAlt && prod.imgAlt !== prod.img);
+    const tabBtns = [];
+    if (rwInfo) tabBtns.push(`<button type="button" class="focus-view-btn active" data-view="runway">▶ VIDEO RUNWAY</button>`);
+    if (hasAlt || rwInfo) tabBtns.push(`<button type="button" class="focus-view-btn ${!rwInfo ? "active" : ""}" data-view="model">ẢNH MẪU</button>`);
+    if (hasAlt) tabBtns.push(`<button type="button" class="focus-view-btn" data-view="flat">FLATLAY</button>`);
+    tabsWrap.innerHTML = tabBtns.join("");
+
+    if (focusVid && rwInfo) {
+      focusVid.hidden = false;
+      focusVid.poster = rwInfo.posterUrl;
+      if (focusVid.getAttribute("src") !== rwInfo.videoUrl) {
+        focusVid.src = rwInfo.videoUrl;
+        focusVid.load();
+      }
+      const p = focusVid.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+      if (focusImg) focusImg.hidden = true;
     } else {
-      tabsWrap.innerHTML = "";
+      if (focusVid) { focusVid.pause(); focusVid.hidden = true; }
+      if (focusImg) focusImg.hidden = false;
     }
 
     renderFocusSizes();
@@ -559,6 +620,8 @@
   function closeFocusModal() {
     const m = byId("focusModal");
     if (!m.classList.contains("open")) return;
+    const focusVid = byId("focusVideo");
+    if (focusVid) focusVid.pause();
     m.classList.remove("open");
     document.body.classList.remove("modal-open");
     if (lastTriggerEl && typeof lastTriggerEl.focus === "function") lastTriggerEl.focus();
@@ -595,7 +658,27 @@
     byId("focusViewTabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-view]");
       if (!btn || !focusProd) return;
-      byId("focusImg").src = btn.dataset.view === "flat" ? focusProd.imgAlt : focusProd.img;
+      const view = btn.dataset.view;
+      const focusVid = byId("focusVideo");
+      const focusImg = byId("focusImg");
+      const rwInfo = (DATA.RUNWAY_BY_PRODUCT || {})[focusProd.id] || null;
+      if (view === "runway" && rwInfo && focusVid) {
+        focusVid.hidden = false;
+        focusVid.poster = rwInfo.posterUrl;
+        if (focusVid.getAttribute("src") !== rwInfo.videoUrl) {
+          focusVid.src = rwInfo.videoUrl;
+          focusVid.load();
+        }
+        const p = focusVid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+        if (focusImg) focusImg.hidden = true;
+      } else {
+        if (focusVid) { focusVid.pause(); focusVid.hidden = true; }
+        if (focusImg) {
+          focusImg.hidden = false;
+          focusImg.src = view === "flat" ? focusProd.imgAlt : focusProd.img;
+        }
+      }
       byId("focusViewTabs").querySelectorAll(".focus-view-btn").forEach((b) => b.classList.toggle("active", b === btn));
     });
 
