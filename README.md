@@ -28,7 +28,7 @@ Landing page trải nghiệm thời trang cao cấp thế hệ mới, kết hợ
 
 ## 🚀 Trải nghiệm Demo Trực Tuyến
 
-👉 **Live Demo:** [https://123okmen.github.io/fashion-landing-anywear/](https://123okmen.github.io/fashion-landing-anywear/)
+👉 **Live Demo:** [https://darcsport-vn.pages.dev/](https://darcsport-vn.pages.dev/)
 
 ---
 *Dự án phục vụ mục đích thử nghiệm và demo công nghệ web thời trang tương tác.*
